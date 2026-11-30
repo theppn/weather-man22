@@ -17,7 +17,7 @@ export class WeatherApiService {
    * @returns {Observable<Object>}
    */
   getForecast(city: string, countryCode: string): Observable<Object> {
-    const userSettings = this.userSettingsService.getSettings();
+    const userSettings = this.userSettingsService.getSettings()();
     const p = {
       'q': city + ',' + countryCode,
       'units': userSettings.units,
