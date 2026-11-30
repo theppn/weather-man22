@@ -24,3 +24,8 @@ export interface OpenWeatherResponse {
 export interface OpenWeatherData {
   list: Array<OpenWeatherResponse>
 }
+
+export interface WeatherFormData {
+  city: string;
+  countryCode: string;
+}

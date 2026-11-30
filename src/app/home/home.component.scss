@@ -1,4 +1,43 @@
-/* Home component styles (SCSS ready) */
-.home {
-  padding: 1rem;
+@import '../../styles.scss';
+
+div.page-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+div.form {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  border-color: $light-grey;
+  border-style: solid;
+  border-width: $thin;
+  padding: $el-spacing;
+  border-radius: $border-radius;
+}
+
+div.form-input {
+  padding: $el-spacing;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+div.form-error {
+  padding: $el-spacing;
+  color: $red
+}
+
+div.form-input > input[type=button] {
+  margin-right: $el-spacing;
+}
+
+div.result {
+  margin-top: 2 * $el-spacing;
+  width: 100%;
 }
