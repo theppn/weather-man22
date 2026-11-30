@@ -1,0 +1,21 @@
+@if (data(); as d) {
+  <div class="element-container">
+    <div class="element-time-container">
+      <h2>{{ d.date | date:'shortTime':'+0200':'fr' }}</h2>
+    </div>
+    <div class="element-icon-container">
+      <img src="{{ iconUrl }}/{{ d.icon }}.{{ iconFormat}}">
+      <h3>{{ d.temp }}°C</h3>
+    </div>
+    <div class="element-detail-container">
+      <h3></h3>
+      <h3>Détails :</h3>
+      <ul>
+        <li>Description : {{ d.description }}</li>
+        <li>Pression : {{ d.pressure }}hPa</li>
+        <li>Humidité : {{ d.humidity }}%</li>
+        <li>Vent : {{ d.windSpeed }}m/s</li>
+      </ul>
+    </div>
+  </div>
+}
