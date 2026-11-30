@@ -1,0 +1,15 @@
+@if (data(); as d) {
+  <div class="tab-container">
+    <button class="tab-title-container" (click)="toggleShow()">
+      {{ d.date | date:'fullDate':'+0200':'fr' }}
+    </button>
+    @if (show(); as s) {
+      <div class="tab-info-container" #infoContainer>
+        @for (e of d.elements; track e.date) {
+          <app-element [data]="e" class="element"></app-element>
+        }
+      </div>
+    }
+  </div>
+}
+
