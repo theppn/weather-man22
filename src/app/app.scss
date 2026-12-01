@@ -1,11 +1,11 @@
 @import "../styles.scss";
 
 app-menu {
-  margin-top: $el-spacing;
+  margin-top: $medium-spacing;
   display: flex;
   justify-content: center;
   width: 100%;
   position: sticky;
-  bottom: $el-spacing;
+  bottom: $medium-spacing;
 }
 

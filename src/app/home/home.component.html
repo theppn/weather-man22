@@ -18,10 +18,10 @@
       }
     </div>
     <div class="form-buttons">
-      <input id="submit" type="button" [disabled]="loading()" (click)="onSubmit()" value="{{ 'home.form.submit' | translate }}">
-      <input id="putParis" type="button" [disabled]="loading()" (click)="putParis()" value="{{ 'home.form.putParis' | translate }}">
-      <input id="putMontreal" type="button" [disabled]="loading()" (click)="putMontreal()" value="{{ 'home.form.putMontreal' | translate }}">
-      <input id="clear" type="button" [disabled]="loading()" (click)="clear()" value="{{ 'home.form.clear' | translate }}">
+      <button id="submit" class="submit-button" [disabled]="loading()" (click)="onSubmit()">{{ 'home.form.submit' | translate }}</button>
+      <button id="putParis" class="form-button" [disabled]="loading()" (click)="putParis()">{{ 'home.form.putParis' | translate }}</button>
+      <button id="putMontreal" class="form-button" [disabled]="loading()" (click)="putMontreal()">{{ 'home.form.putMontreal' | translate }}</button>
+      <button id="clear" class="clear-button" [disabled]="loading()" (click)="clear()">{{ 'home.form.clear' | translate }}</button>
     </div>
     @if (this.error()) {
       <div class="form-error">

@@ -1,4 +1,8 @@
 <div class="menu-buttons">
-  <input id="menu-home" type="button" (click)="gotoHome()" value="{{ 'menu.home' | translate }}">
-  <input id="menu-settings" type="button" (click)="gotoSettings()" value="{{ 'menu.settings' | translate }}">
+  <button id="menu-home" (click)="gotoHome()" value="{{ 'menu.home' | translate }}">
+    {{ 'menu.home' | translate }}
+  </button>
+  <button id="menu-settings" (click)="gotoSettings()" value="{{ 'menu.settings' | translate }}">
+    {{ 'menu.settings' | translate }}
+  </button>
 </div>

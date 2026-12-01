@@ -8,15 +8,15 @@ div.element-container {
   align-items: center;
   border-color: $light-grey;
   border-style: solid;
-  border-width: $thin;
+  border-width: $border-width-medium;
   border-collapse: collapse;
   width: 300px;
   background: linear-gradient($light-blue, $white);
-  border-radius: $border-radius;
+  border-radius: $border-radius-medium;
 }
 
 div.element-time-container {
-  color: $medium-grey;
+  color: $grey;
   cursor: pointer;
 }
 
@@ -26,7 +26,7 @@ div.element-icon-container {
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
-  font-size: $very-big;
+  font-size: $very-big-font;
 }
 
 div.element-icon-container > img {

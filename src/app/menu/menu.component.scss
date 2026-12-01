@@ -2,23 +2,20 @@
 
 div.menu-buttons {
   width: 100%;
-  padding: $el-spacing;
+  padding: $medium-spacing;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: center;
   border-color: $light-grey;
   border-style: solid;
-  border-width: $thin;
-  padding: $el-spacing;
-  border-radius: $border-radius;
+  border-width: $border-width-medium;
+  padding: $medium-spacing;
+  border-radius: $border-radius-medium;
   width: fit-content;
-  background-color: $light-grey;
+  background: linear-gradient($white, $light-grey);
 }
 
-div.menu-buttons > input[type=button] {
-  font-size: $big;
-  &:not(:first-child) {
-    margin-left: $el-spacing;
-  }
+div.menu-buttons > button {
+  @include button-style();
 }

@@ -13,14 +13,14 @@ button.tab-title-container {
   top: 0px;
   width: 100%;
   text-align: center;
-  font-size: $big;
+  font-size: $big-font;
   background-color: $white;
-  color: $medium-grey;
+  color: $grey;
   border-color: $light-grey;
-  border-width: $thin;
-  border-style: dotted;
-  padding-top: $el-spacing;
-  padding-bottom: $el-spacing;
+  border-width: $border-width-medium;
+  border-style: solid;
+  border-radius: $border-radius-medium;
+  padding: $medium-spacing;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -31,18 +31,18 @@ button.tab-title-container {
 button.tab-title-container-up::after, button.tab-title-container-up::before {
   display: inline-block;
   content: "";
-  width: $big;
-  height: $big;
-  background-color: $medium-grey;
+  width: $big-font;
+  height: $big-font;
+  background-color: $grey;
   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);;
 }
 
 button.tab-title-container-down::after, button.tab-title-container-down::before {
   display: inline-block;
   content: "";
-  width: $big;
-  height: $big;
-  background-color: $medium-grey;
+  width: $big-font;
+  height: $big-font;
+  background-color: $grey;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -54,10 +54,15 @@ div.tab-info-container {
   align-items: flex-start;
   flex-grow: 1;
   width: 100%;
-  padding-top: $el-spacing
+  padding-top: $medium-spacing
 }
 
 .element {
-  margin-bottom: $el-spacing;
-  margin-left: $el-spacing;
+  margin-bottom: $medium-spacing;
+  margin-left: $medium-spacing;
+}
+
+.blank {
+  width: 100%;
+  height: $medium-spacing;
 }

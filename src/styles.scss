@@ -1,18 +1,66 @@
 /* You can add global styles to this file, and also import other style files */
+
 // font
-$very-big: 32px;
-$big: 24px;
+$very-big-font: 32px;
+$big-font: 24px;
+$medium-font: 16px;
 
 // border
-$thin: 1px;
-$border-radius: 5px;
+$border-width-thin: 1px;
+$border-width-medium: 2px;
+$border-radius-small: 10px;
+$border-radius-medium: 20px;
 
 // spacing
-$el-spacing: 10px;
+$medium-spacing: 10px;
+$big-spacing: 20px;
 
 // colors
 $white: #FFFFFF;
 $light-blue: #ADD8E6;
-$light-grey: #D0D0D0;
-$medium-grey: #909090;
-$red: red;
+$blue: #0000FF;
+$light-grey: #e5e5e5;
+$grey: #909090;
+$dark-grey: #505050;
+$black: black;
+$light-red: #FFB6C1;
+$medium-red: #FF0000;
+$dark-red: #8B0000;
+$light-green: #90EE90;
+$medium-green: #008000;
+$dark-green: #006400;
+
+// mixins button styling
+@mixin button-style($bg-color: $light-grey, $text-color: $black, $border-color: $grey) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+  border-width: $border-width-medium;
+  border-style: solid;
+  border-radius: $border-radius-small;
+  margin-left: $medium-spacing;
+  margin-right: $medium-spacing;
+  padding: $medium-spacing;
+  font-size: $big-font;
+  cursor: pointer;
+}
+
+//mixin label styling
+@mixin label-style($text-color: $grey) {
+  font-weight: bold;
+  color: $text-color;
+  font-size: $medium-font;
+}
+
+// mixing input text styling
+@mixin input-text-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+  border-width: $border-width-thin;
+  border-style: solid;
+  border-radius: $border-radius-small;
+  margin-top: $medium-spacing;
+  padding: $medium-spacing;
+  font-size: $medium-font;
+}
