@@ -2,6 +2,10 @@
   "common": {
     "loading": "Loading..."
   },
+  "menu": {
+    "home": "Home",
+    "settings": "Settings"
+  },
   "home": {
     "title": "Weather forecast",
     "form": {
