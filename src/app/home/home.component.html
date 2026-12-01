@@ -1,32 +1,32 @@
 <div class="page-container">
-  <h1 class="title">{{ 'home.title' | translate }}</h1>
   <div class="form">
+    <h1 class="title">{{ 'home.title' | translate }}</h1>
+    <div class="form-input">
+      <label for="city" class="form-input-label">{{ 'home.form.city' | translate }}</label> <input id="city" type="text" [formField]="locationForm.city">
+      @if (this.locationForm.city().invalid() && (this.locationForm.city().dirty() || this.locationForm.city().touched())) {
+      <div class="form-error">
+        {{ 'home.errors.invalidCity' | translate }}
+      </div>
+    }
+    </div>
+    <div class="form-input">
+      <label for="country" class="form-input-label">{{ 'home.form.country' | translate }}</label> <input id="country" type="text" [formField]="locationForm.countryCode">
+      @if (this.locationForm.countryCode().invalid() && (this.locationForm.countryCode().dirty() || this.locationForm.countryCode().touched())) {
+        <div class="form-error">
+          {{ 'home.errors.invalidCountryCode' | translate }}
+        </div>
+      }
+    </div>
+    <div class="form-buttons">
+      <input id="submit" type="button" [disabled]="loading()" (click)="onSubmit()" value="{{ 'home.form.submit' | translate }}">
+      <input id="test" type="button" [disabled]="loading()" (click)="putParis()" value="{{ 'home.form.putParis' | translate }}">
+      <input id="clear" type="button" [disabled]="loading()" (click)="clear()" value="{{ 'home.form.clear' | translate }}">
+    </div>
     @if (this.error()) {
       <div class="form-error">
         {{ 'home.errors.requestError' | translate }}
       </div>
     }
-    <div class="form-input">
-      {{ 'home.form.city' | translate }} : <input type="text" [formField]="locationForm.city"><br>
-    </div>
-    @if (this.locationForm.city().invalid() && (this.locationForm.city().dirty() || this.locationForm.city().touched())) {
-      <div class="form-error">
-        {{ 'home.errors.invalidCity' | translate }}
-      </div>
-    }
-    <div class="form-input">
-      {{ 'home.form.country' | translate }} : <input type="text" [formField]="locationForm.countryCode"><br>
-    </div>
-    @if (this.locationForm.countryCode().invalid() && (this.locationForm.countryCode().dirty() || this.locationForm.countryCode().touched())) {
-      <div class="form-error">
-        {{ 'home.errors.invalidCountryCode' | translate }}
-      </div>
-    }
-    <div class="form-input">
-      <input id="submit" type="button" [disabled]="loading()" (click)="onSubmit()" value="{{ 'home.form.submit' | translate }}">
-      <input id="test" type="button" [disabled]="loading()" (click)="putParis()" value="{{ 'home.form.putParis' | translate }}">
-      <input id="clear" type="button" [disabled]="loading()" (click)="clear()" value="{{ 'home.form.clear' | translate }}">
-    </div>
     @if (this.lastUpdated()) {
       <div class="lastUpdated">
         {{ 'home.form.lastUpdated' | translate:{ date: lastUpdated() | date:'fullDate':'fr' } }}

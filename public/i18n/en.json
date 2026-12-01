@@ -3,7 +3,7 @@
     "loading": "Loading..."
   },
   "home": {
-    "title": "Weather Man 22",
+    "title": "Weather forecast",
     "form": {
       "city": "City",
       "country": "Country",

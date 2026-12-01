@@ -23,7 +23,7 @@ describe('TabComponent', () => {
   });
 
   it('show', () => {
-    component.onClick();
+    component.toggleShow();
     expect(component.show).toBeTruthy();
   });
 });

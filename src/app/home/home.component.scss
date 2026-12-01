@@ -23,6 +23,14 @@ div.form {
 div.form-input {
   padding: $el-spacing;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+}
+
+div.form-buttons {
+  padding: $el-spacing;
+  display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
@@ -33,8 +41,19 @@ div.form-error {
   color: $red
 }
 
-div.form-input > input[type=button] {
+div.form-input > label {
+  font-weight: bold;
+  color: $medium-grey;
+}
+
+div.form-input > input[type=text] {
+  margin-top: $el-spacing;
+  font-size: $big;
+}
+
+div.form-buttons > input[type=button] {
   margin-right: $el-spacing;
+  font-size: $big;
 }
 
 div.result {
