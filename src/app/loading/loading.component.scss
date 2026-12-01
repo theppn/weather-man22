@@ -1,0 +1,26 @@
+@import '../../styles.scss';
+
+div.loading {
+  font-size: $big-font;
+  margin-top: $big-spacing;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+div.spinner {
+  margin-right: $big-spacing;
+  width: $big-font;
+  height: $big-font;
+  border: 5px solid $light-grey;       /* Light background track */
+  border-top-color: $light-blue;       /* Colored active segment */
+  border-radius: 50%;              /* Makes the square a circle */
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

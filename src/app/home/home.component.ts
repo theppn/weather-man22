@@ -8,11 +8,12 @@ import { catchError, EMPTY, exhaustMap, finalize, Subject, tap } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { TabComponent } from '../tab/tab.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadingComponent } from '../loading/loading.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [TranslatePipe, DatePipe, FormField, TabComponent],
+  imports: [TranslatePipe, DatePipe, FormField, TabComponent, LoadingComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })

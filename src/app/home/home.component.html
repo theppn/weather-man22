@@ -23,6 +23,9 @@
       <button id="putMontreal" class="form-button" [disabled]="loading()" (click)="putMontreal()">{{ 'home.form.putMontreal' | translate }}</button>
       <button id="clear" class="clear-button" [disabled]="loading()" (click)="clear()">{{ 'home.form.clear' | translate }}</button>
     </div>
+    @if (loading()) {
+      <app-loading></app-loading>
+    }
     @if (this.error()) {
       <div class="form-error">
         {{ 'home.errors.requestError' | translate }}
