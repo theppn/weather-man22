@@ -1,6 +1,6 @@
 @if (data(); as d) {
   <div class="tab-container">
-    <button class="tab-title-container" (click)="toggleShow()">
+    <button class="tab-title-container" [class.tab-title-container-up]="!show()" [class.tab-title-container-down]="show()" (click)="toggleShow()">
       {{ d.date | date:'fullDate':'':language }}
     </button>
     @if (show(); as s) {

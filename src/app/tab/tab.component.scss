@@ -21,7 +21,29 @@ button.tab-title-container {
   border-style: dotted;
   padding-top: $el-spacing;
   padding-bottom: $el-spacing;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
   cursor: pointer;
+}
+
+button.tab-title-container-up::after, button.tab-title-container-up::before {
+  display: inline-block;
+  content: "";
+  width: $big;
+  height: $big;
+  background-color: $medium-grey;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);;
+}
+
+button.tab-title-container-down::after, button.tab-title-container-down::before {
+  display: inline-block;
+  content: "";
+  width: $big;
+  height: $big;
+  background-color: $medium-grey;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 div.tab-info-container {
