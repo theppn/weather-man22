@@ -7,12 +7,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY, exhaustMap, finalize, Subject, tap } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { TabComponent } from '../tab/tab.component';
-import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [TranslatePipe, TranslateDirective, DatePipe, FormField, TabComponent],
+  imports: [TranslatePipe, DatePipe, FormField, TabComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })

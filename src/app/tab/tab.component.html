@@ -1,7 +1,7 @@
 @if (data(); as d) {
   <div class="tab-container">
     <button class="tab-title-container" (click)="toggleShow()">
-      {{ d.date | date:'fullDate':'+0200':'fr' }}
+      {{ d.date | date:'fullDate':'':language }}
     </button>
     @if (show(); as s) {
       <div class="tab-info-container" #infoContainer>
