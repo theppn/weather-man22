@@ -1,17 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
 import { WeatherApiService } from '../services/weather-api.service';
 import { WeatherFormData } from '../models/weather-data';
-import { FormField, form, required } from '@angular/forms/signals';
+import { FormField, disabled, form, required } from '@angular/forms/signals';
 import { Tab } from '../models/tab';
-import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { catchError, debounceTime, distinctUntilChanged, EMPTY, exhaustMap, filter, finalize, Subject, switchMap, tap } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, EMPTY, exhaustMap, finalize, Subject, tap } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { TabComponent } from '../tab/tab.component';
+import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [DatePipe, FormField, TabComponent],
+  imports: [TranslatePipe, TranslateDirective, DatePipe, FormField, TabComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -22,10 +23,12 @@ export class HomeComponent {
     countryCode: ''
   });
   protected locationForm = form(this.locationFormData, (schemaPath) => {
-    required(schemaPath.city, { message: 'City is required' });
-    required(schemaPath.countryCode, { message: 'Country code is required' });
+    required(schemaPath.city);
+    disabled(schemaPath.city, { when: () => this.loading() });
+    required(schemaPath.countryCode);
+    disabled(schemaPath.countryCode, { when: () => this.loading() });
   });
-  protected error = signal<string>('');
+  protected error = signal<boolean>(false);
   protected tabs = signal<Array<Tab>>([]);
   protected lastUpdated = signal<number>(0);
   protected loading = signal<boolean>(false);
@@ -33,7 +36,7 @@ export class HomeComponent {
 
   private submitResult = toSignal(this.submit$.pipe(
     exhaustMap(() => {
-      this.error.set('');
+      this.error.set(false);
       this.loading.set(true);
       return this.weatherApiService.getForecast(
         this.locationForm.city().value(),
@@ -45,7 +48,7 @@ export class HomeComponent {
         }),
         finalize(() => this.loading.set(false)),
         catchError(err => {
-          this.error.set('Erreur de requête');
+          this.error.set(true);
           console.error('Error fetching weather data:', err);
           return EMPTY;
         })
@@ -76,6 +79,6 @@ export class HomeComponent {
     this.locationForm().reset();
     this.tabs.set([]);
     this.lastUpdated.set(0);
-    this.error.set('');
+    this.error.set(false);
   }
 }

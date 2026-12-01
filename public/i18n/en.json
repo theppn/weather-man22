@@ -1,0 +1,28 @@
+{
+  "common": {
+    "loading": "Loading..."
+  },
+  "home": {
+    "title": "Weather Man 22",
+    "form": {
+      "city": "City",
+      "country": "Country",
+      "submit": "Submit",
+      "clear" : "Clear",
+      "putParis" : "Put Paris",
+      "lastUpdated": "Last updated: {{date}}"
+    },
+    "errors": {
+      "requestError": "Request error",
+      "invalidCity": "Invalid city",
+      "invalidCountryCode": "Invalid country code (ex: fr, us, uk)"
+    }
+  },
+  "tabs": {
+    "details": "Details",
+    "description": "Description",
+    "pressure": "Pressure",
+    "humidity": "Humidity",
+    "wind": "Wind"
+  }
+}

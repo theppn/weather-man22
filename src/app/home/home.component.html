@@ -1,33 +1,35 @@
 <div class="page-container">
-  <h1 class="title">Weather-man22</h1>
+  <h1 class="title">{{ 'home.title' | translate }}</h1>
   <div class="form">
-    <div class="form-error">
-      {{ error() }}
-    </div>
+    @if (this.error()) {
+      <div class="form-error">
+        {{ 'home.errors.requestError' | translate }}
+      </div>
+    }
     <div class="form-input">
-      Ville : <input type="text" [formField]="locationForm.city"><br>
+      {{ 'home.form.city' | translate }} : <input type="text" [formField]="locationForm.city"><br>
     </div>
     @if (this.locationForm.city().invalid() && (this.locationForm.city().dirty() || this.locationForm.city().touched())) {
       <div class="form-error">
-        Nom de ville invalide
+        {{ 'home.errors.invalidCity' | translate }}
       </div>
     }
     <div class="form-input">
-      Pays : <input type="text" [formField]="locationForm.countryCode"><br>
+      {{ 'home.form.country' | translate }} : <input type="text" [formField]="locationForm.countryCode"><br>
     </div>
     @if (this.locationForm.countryCode().invalid() && (this.locationForm.countryCode().dirty() || this.locationForm.countryCode().touched())) {
       <div class="form-error">
-        Code pays invalide (ex: "fr")
+        {{ 'home.errors.invalidCountryCode' | translate }}
       </div>
     }
     <div class="form-input">
-      <input id="submit" type="button" (click)="onSubmit()" value="Soumettre">
-      <input id="test" type="button" (click)="putParis()" value="Mettre Paris">
-      <input id="clear" type="button" (click)="clear()" value="Effacer">
+      <input id="submit" type="button" [disabled]="loading()" (click)="onSubmit()" value="{{ 'home.form.submit' | translate }}">
+      <input id="test" type="button" [disabled]="loading()" (click)="putParis()" value="{{ 'home.form.putParis' | translate }}">
+      <input id="clear" type="button" [disabled]="loading()" (click)="clear()" value="{{ 'home.form.clear' | translate }}">
     </div>
     @if (this.lastUpdated()) {
       <div class="lastUpdated">
-        Dernière requête faite le : <span>{{ lastUpdated() | date:'fullDate':'fr'}}</span>
+        {{ 'home.form.lastUpdated' | translate:{ date: lastUpdated() | date:'fullDate':'fr' } }}
       </div>
     }
   </div>
