@@ -19,7 +19,8 @@
     </div>
     <div class="form-buttons">
       <input id="submit" type="button" [disabled]="loading()" (click)="onSubmit()" value="{{ 'home.form.submit' | translate }}">
-      <input id="test" type="button" [disabled]="loading()" (click)="putParis()" value="{{ 'home.form.putParis' | translate }}">
+      <input id="putParis" type="button" [disabled]="loading()" (click)="putParis()" value="{{ 'home.form.putParis' | translate }}">
+      <input id="putMontreal" type="button" [disabled]="loading()" (click)="putMontreal()" value="{{ 'home.form.putMontreal' | translate }}">
       <input id="clear" type="button" [disabled]="loading()" (click)="clear()" value="{{ 'home.form.clear' | translate }}">
     </div>
     @if (this.error()) {

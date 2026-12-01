@@ -72,6 +72,14 @@ export class HomeComponent {
   }
 
   /**
+   * puts values to quickly test Montreal
+   */
+  putMontreal() {
+    this.locationForm().value.set({ city: 'Montreal', countryCode: 'ca' });
+    this.onSubmit();
+  }
+
+  /**
    * clears location form
    */
   clear() {

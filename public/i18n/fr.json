@@ -14,6 +14,7 @@
       "submit": "Soumettre",
       "clear" : "Effacer",
       "putParis" : "Mettre Paris",
+      "putMontreal" : "Mettre Montreal",
       "lastUpdated": "Dernière mise à jour: {{date}}"
     },
     "errors": {
