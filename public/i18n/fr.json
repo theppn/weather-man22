@@ -1,6 +1,10 @@
 {
   "common": {
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "yes": "Oui",
+    "no": "Non",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
   },
   "menu": {
     "home": "Accueil",
@@ -21,6 +25,18 @@
       "requestError": "Erreur de requête",
       "invalidCity": "Ville invalide",
       "invalidCountryCode": "Code de pays invalide (ex: fr, us, uk)"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "description": "Configurez vos paramètres d'affichage et de langue.",
+    "form": {
+      "displayHumidity": "Afficher l'humidité",
+      "displayWind": "Afficher le vent",
+      "displayPressure": "Afficher la pression",
+      "displayDescription": "Afficher la description",
+      "units": "Unités",
+      "language": "Langue"
     }
   },
   "tabs": {
