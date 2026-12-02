@@ -20,6 +20,13 @@ $big-spacing: 20px;
 // timing
 $quick-transition-duration: 0.4s;
 
+// toggle dimensions
+$toggle-width: 60px;
+$toggle-height: 34px;
+$toggle-inner-circle-diameter: 26px;
+$toggle-inner-circle-spacing: 4px;
+
+
 // colors
 $white: #FFFFFF;
 $light-blue: #ADD8E6;
@@ -79,7 +86,8 @@ $dark-green: #006400;
 
 // mixin form buttons container
 @mixin form-buttons-container() {
-  padding: $medium-spacing;
+  padding-top: $medium-spacing;
+  padding-bottom: $medium-spacing;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -152,8 +160,8 @@ $dark-green: #006400;
 @mixin label-checkbox() {
   position: relative;
   display: inline-block;
-  width: 2 * $very-big-font;
-  height: $very-big-font;
+  width: $toggle-width;
+  height: $toggle-height;
   margin-top: $medium-spacing;
 }
 @mixin input-checkbox() {
@@ -175,10 +183,10 @@ $dark-green: #006400;
 @mixin span-checkbox-before() {
   position: absolute;
   content: "";
-  height: $medium-font;
-  width: $medium-font;
-  left: $small-spacing;
-  bottom: $small-spacing;
+  height: $toggle-inner-circle-diameter;
+  width: $toggle-inner-circle-diameter;
+  left: $toggle-inner-circle-spacing;
+  bottom: $toggle-inner-circle-spacing;
   background-color: $white;
   transition: $quick-transition-duration;
   border-radius: 50%;
@@ -190,7 +198,7 @@ $dark-green: #006400;
   box-shadow: 0 0 1px $blue;
 }
 @mixin span-checkbox-style-checked-before() {
-  transform: translateX($big-font);
+  transform: translateX($toggle-inner-circle-diameter);
 }
 
 // mixin section results
