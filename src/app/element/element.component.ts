@@ -1,9 +1,9 @@
-import {Component, computed, inject, input} from '@angular/core';
+import {Component, computed, input} from '@angular/core';
 import {Element} from '../models/element';
 import {environment} from '../../environments/environment';
 import { CommonModule } from '@angular/common';
-import { UserSettingsService } from '../services/user-settings.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { UserSettings } from '../models/user-settings';
 
 @Component({
   selector: 'app-element',
@@ -13,10 +13,9 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [CommonModule, TranslatePipe]
 })
 export class ElementComponent {
-  private userSettingsService = inject(UserSettingsService);
-  readonly userSettings = this.userSettingsService.getSettings();
-  readonly temperatureUnit = computed(() => this.userSettings().units === 'metric' ? '°C' : '°F');
+  readonly temperatureUnit = computed(() => this.settings().units === 'metric' ? '°C' : '°F');
   readonly iconUrl = environment.iconUrl;
   readonly iconFormat = environment.iconFormat;
-  data = input<Element>();
+  data = input.required<Element>();
+  settings = input.required<UserSettings>();
 }

@@ -49,6 +49,7 @@
       "metric": "Métrique",
       "imperial": "Impérial"
     },
+    "previewDescription": "Aperçu du panneau météo",
     "errors": {
       "invalidInput": "Données d'entrée invalides",
       "storageUnavailable": "Le stockage local n'est pas disponible. Les paramètres ne peuvent pas être enregistrés de façon persistante."

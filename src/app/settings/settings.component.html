@@ -70,6 +70,10 @@
         }
       </div>
     </form>
+    <section class="preview">
+      <h2>{{ 'settings.previewDescription' | translate }}</h2>
+      <app-element [data]="dummyElementData()" [settings]="settingsFormData()"></app-element>
+    </section>
     <div role="toolbar" class="form-buttons-container">
       <button type="submit" form="settingsForm" id="submit" class="submit-button" (click)="onSubmit()">{{ 'common.save' | translate }}</button>
       <button id="cancel" class="cancel-button" (click)="onCancel()">{{ 'common.cancel' | translate }}</button>

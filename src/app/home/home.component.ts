@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { WeatherApiService } from '../services/weather-api.service';
 import { WeatherFormData } from '../models/weather-data';
 import { FormField, FormRoot, disabled, form, required } from '@angular/forms/signals';

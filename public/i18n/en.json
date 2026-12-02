@@ -49,6 +49,7 @@
       "metric": "Metric",
       "imperial": "Imperial"
     },
+    "previewDescription": "Preview of the weather card",
     "errors": {
       "invalidInput": "Invalid input data",
       "storageUnavailable": "Local storage is not available. Settings cannot be saved persistently."

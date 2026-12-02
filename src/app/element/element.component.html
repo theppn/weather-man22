@@ -1,32 +1,34 @@
 @if (data(); as d) {
   <article class="element-container">
     <section class="element-time-container">
-      <h2>{{ d.date | date:'shortTime':'':userSettings().language }}</h2>
+      <h2>{{ d.date | date:'shortTime':'':settings().language }}</h2>
     </section>
     <section class="element-icon-container">
-      @if (userSettings().displayIcon) {
+      @if (settings().displayIcon) {
         <img src="{{ iconUrl }}/{{ d.icon }}.{{ iconFormat}}">
       }
-      @if (userSettings().displayTemperature) {
+      @if (settings().displayTemperature) {
         <h3>{{ d.temp }}{{ temperatureUnit() }}</h3>
       }
     </section>
-    <section class="element-detail-container">
-      <h3>{{ 'tabs.details' | translate }} :</h3>
-      <ul>
-        @if (userSettings().displayDescription) {
-          <li>{{ 'tabs.description' | translate }} : {{ d.description }}</li>
-        }
-        @if (userSettings().displayPressure) {
-          <li>{{ 'tabs.pressure' | translate }} : {{ d.pressure }}hPa</li>
-        }
-        @if (userSettings().displayHumidity) {
-          <li>{{ 'tabs.humidity' | translate }} : {{ d.humidity }}%</li>
-        }
-        @if (userSettings().displayWind) {
-          <li>{{ 'tabs.wind' | translate }} : {{ d.windSpeed }}m/s</li>
-        }
-      </ul>
-    </section>
+    @if (settings().displayDescription || settings().displayPressure || settings().displayHumidity || settings().displayWind) {
+      <section class="element-detail-container">
+        <h3>{{ 'tabs.details' | translate }} :</h3>
+        <ul>
+          @if (settings().displayDescription) {
+            <li>{{ 'tabs.description' | translate }} : {{ d.description }}</li>
+          }
+          @if (settings().displayPressure) {
+            <li>{{ 'tabs.pressure' | translate }} : {{ d.pressure }}hPa</li>
+          }
+          @if (settings().displayHumidity) {
+            <li>{{ 'tabs.humidity' | translate }} : {{ d.humidity }}%</li>
+          }
+          @if (settings().displayWind) {
+            <li>{{ 'tabs.wind' | translate }} : {{ d.windSpeed }}m/s</li>
+          }
+        </ul>
+      </section>
+    }
   </article>
 }

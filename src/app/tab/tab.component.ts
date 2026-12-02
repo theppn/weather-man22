@@ -13,8 +13,8 @@ import { UserSettingsService } from '../services/user-settings.service';
 })
 export class TabComponent {
   private userSettingsService = inject(UserSettingsService);
-  readonly language = this.userSettingsService.getSettings()().language;
-  data = input<Tab>() ;
+  protected userSettings = this.userSettingsService.getSettings();
+  data = input.required<Tab>() ;
   show = signal(false);
 
   /**
