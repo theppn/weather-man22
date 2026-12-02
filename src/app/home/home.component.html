@@ -1,7 +1,7 @@
 <main class="page-container">
   <section class="form-card">
     <h1 class="title">{{ 'home.title' | translate }}</h1>
-    <div class="form-container">
+    <form [formRoot]="locationForm" id="locationForm" class="form-container">
       <div class="form-input">
         <label for="city" class="form-input-label">{{ 'home.form.city' | translate }}</label> <input id="city" type="text" [formField]="locationForm.city">
         @if (this.locationForm.city().invalid() && (this.locationForm.city().dirty() || this.locationForm.city().touched())) {
@@ -18,9 +18,9 @@
             </div>
           }
       </div>
-    </div>
+    </form>
     <div role="toolbar" class="form-buttons">
-      <button id="submit" class="submit-button" [disabled]="loading()" (click)="onSubmit()">{{ 'home.form.submit' | translate }}</button>
+      <button type="submit" form="locationForm" id="submit" class="submit-button" [disabled]="loading()" (click)="onSubmit()">{{ 'home.form.submit' | translate }}</button>
       <button id="putParis" class="form-button" [disabled]="loading()" (click)="putParis()">{{ 'home.form.putParis' | translate }}</button>
       <button id="putMontreal" class="form-button" [disabled]="loading()" (click)="putMontreal()">{{ 'home.form.putMontreal' | translate }}</button>
       <button id="clear" class="clear-button" [disabled]="loading()" (click)="clear()">{{ 'home.form.clear' | translate }}</button>

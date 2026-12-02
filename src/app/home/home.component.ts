@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { WeatherApiService } from '../services/weather-api.service';
 import { WeatherFormData } from '../models/weather-data';
-import { FormField, disabled, form, required } from '@angular/forms/signals';
+import { FormField, FormRoot, disabled, form, required } from '@angular/forms/signals';
 import { Tab } from '../models/tab';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY, exhaustMap, finalize, Subject, tap } from 'rxjs';
@@ -13,7 +13,7 @@ import { LoadingComponent } from '../loading/loading.component';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [TranslatePipe, DatePipe, FormField, TabComponent, LoadingComponent],
+  imports: [TranslatePipe, DatePipe, FormField, FormRoot, TabComponent, LoadingComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -23,12 +23,15 @@ export class HomeComponent {
     city: '',
     countryCode: ''
   });
-  protected locationForm = form(this.locationFormData, (schemaPath) => {
-    required(schemaPath.city);
-    disabled(schemaPath.city, { when: () => this.loading() });
-    required(schemaPath.countryCode);
-    disabled(schemaPath.countryCode, { when: () => this.loading() });
-  });
+  protected locationForm = form(
+    this.locationFormData,
+    (schemaPath) => {
+      required(schemaPath.city);
+      disabled(schemaPath.city, { when: () => this.loading() });
+      required(schemaPath.countryCode);
+      disabled(schemaPath.countryCode, { when: () => this.loading() });
+    }
+  );
   protected error = signal<boolean>(false);
   protected tabs = signal<Array<Tab>>([]);
   protected lastUpdated = signal<number>(0);
