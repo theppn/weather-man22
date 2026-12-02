@@ -1,10 +1,10 @@
 @if (data(); as d) {
-  <div class="tab-container">
+  <section class="tab-container">
     <button class="tab-title-container" [class.tab-title-container-up]="!show()" [class.tab-title-container-down]="show()" (click)="toggleShow()">
       {{ d.date | date:'fullDate':'':language }}
     </button>
     @if (show(); as s) {
-      <div class="tab-info-container" #infoContainer>
+      <div class="tab-info-container">
         @for (e of d.elements; track e.date) {
           <app-element [data]="e" class="element"></app-element>
         }
@@ -12,6 +12,6 @@
     } @else {
       <div class="blank"></div>
     }
-  </div>
+  </section>
 }
 

@@ -1,6 +1,6 @@
 @import '../../styles.scss';
 
-div.page-container {
+main.page-container {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -8,7 +8,7 @@ div.page-container {
   width: 100%;
 }
 
-div.form-card {
+section.form-card {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -70,7 +70,7 @@ div.form-buttons > button.clear-button {
   @include button-style($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
 }
 
-div.result {
+section.result {
   margin-top: $big-spacing;
   width: 100%;
 }

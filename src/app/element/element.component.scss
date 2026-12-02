@@ -1,6 +1,6 @@
 @import "../../styles.scss";
 
-div.element-container {
+article.element-container {
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
@@ -15,12 +15,12 @@ div.element-container {
   border-radius: $border-radius-medium;
 }
 
-div.element-time-container {
+section.element-time-container {
   color: $grey;
   cursor: pointer;
 }
 
-div.element-icon-container {
+section.element-icon-container {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -29,6 +29,6 @@ div.element-icon-container {
   font-size: $very-big-font;
 }
 
-div.element-icon-container > img {
+section.element-icon-container > img {
   width: 50px;
 }

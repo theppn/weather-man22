@@ -1,6 +1,6 @@
 @import '../../styles.scss';
 
-div.menu-buttons {
+nav.menu-buttons {
   width: 100%;
   padding: $medium-spacing;
   display: flex;
@@ -16,6 +16,6 @@ div.menu-buttons {
   background: linear-gradient($white, $light-grey);
 }
 
-div.menu-buttons > button {
+button {
   @include button-style();
 }
