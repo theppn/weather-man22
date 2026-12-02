@@ -63,6 +63,7 @@ $dark-green: #006400;
   padding: $medium-spacing;
   border-radius: $border-radius-medium;
   background: linear-gradient($light-blue, $white);
+  margin-bottom: $medium-spacing;
 }
 
 // mixin form container
@@ -203,7 +204,7 @@ $dark-green: #006400;
 
 // mixin section results
 @mixin section-results() {
-  margin-top: $big-spacing;
+  margin-top: $medium-spacing;
   width: 100%;
 }
 

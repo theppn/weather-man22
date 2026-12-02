@@ -2,10 +2,10 @@
 
 app-menu {
   margin-top: $medium-spacing;
-  display: flex;
-  justify-content: center;
-  width: 100%;
   position: sticky;
   bottom: $medium-spacing;
+  width: fit-content;
+  display: block;
+  margin-inline: auto;
 }
 
