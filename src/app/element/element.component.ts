@@ -1,4 +1,4 @@
-import {Component, inject, input} from '@angular/core';
+import {Component, computed, inject, input} from '@angular/core';
 import {Element} from '../models/element';
 import {environment} from '../../environments/environment';
 import { CommonModule } from '@angular/common';
@@ -14,9 +14,9 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class ElementComponent {
   private userSettingsService = inject(UserSettingsService);
-  readonly language = this.userSettingsService.getSettings()().language;
-  readonly temperatureUnit = this.userSettingsService.getSettings()().units === 'metric' ? '°C' : '°F';
-  data = input<Element>();
+  readonly userSettings = this.userSettingsService.getSettings();
+  readonly temperatureUnit = computed(() => this.userSettings().units === 'metric' ? '°C' : '°F');
   readonly iconUrl = environment.iconUrl;
   readonly iconFormat = environment.iconFormat;
+  data = input<Element>();
 }

@@ -1,19 +1,31 @@
 @if (data(); as d) {
   <article class="element-container">
     <section class="element-time-container">
-      <h2>{{ d.date | date:'shortTime':'':language }}</h2>
+      <h2>{{ d.date | date:'shortTime':'':userSettings().language }}</h2>
     </section>
     <section class="element-icon-container">
-      <img src="{{ iconUrl }}/{{ d.icon }}.{{ iconFormat}}">
-      <h3>{{ d.temp }}{{ temperatureUnit }}</h3>
+      @if (userSettings().displayIcon) {
+        <img src="{{ iconUrl }}/{{ d.icon }}.{{ iconFormat}}">
+      }
+      @if (userSettings().displayTemperature) {
+        <h3>{{ d.temp }}{{ temperatureUnit() }}</h3>
+      }
     </section>
     <section class="element-detail-container">
       <h3>{{ 'tabs.details' | translate }} :</h3>
       <ul>
-        <li>{{ 'tabs.description' | translate }} : {{ d.description }}</li>
-        <li>{{ 'tabs.pressure' | translate }} : {{ d.pressure }}hPa</li>
-        <li>{{ 'tabs.humidity' | translate }} : {{ d.humidity }}%</li>
-        <li>{{ 'tabs.wind' | translate }} : {{ d.windSpeed }}m/s</li>
+        @if (userSettings().displayDescription) {
+          <li>{{ 'tabs.description' | translate }} : {{ d.description }}</li>
+        }
+        @if (userSettings().displayPressure) {
+          <li>{{ 'tabs.pressure' | translate }} : {{ d.pressure }}hPa</li>
+        }
+        @if (userSettings().displayHumidity) {
+          <li>{{ 'tabs.humidity' | translate }} : {{ d.humidity }}%</li>
+        }
+        @if (userSettings().displayWind) {
+          <li>{{ 'tabs.wind' | translate }} : {{ d.windSpeed }}m/s</li>
+        }
       </ul>
     </section>
   </article>

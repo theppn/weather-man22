@@ -41,7 +41,7 @@
     }
     @if (this.lastUpdated()) {
       <div class="lastUpdated">
-        {{ 'home.form.lastUpdated' | translate:{ date: lastUpdated() | date:'fullDate':'':language() } }}
+        {{ 'home.form.lastUpdated' | translate:{ date: lastUpdated() | date:'fullDate':'':userSettings().language} }}
       </div>
     }
   </section>

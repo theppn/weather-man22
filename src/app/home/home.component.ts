@@ -39,7 +39,7 @@ export class HomeComponent {
   protected readonly ErrorReason = ErrorReason;
   protected tabs = signal<Array<Tab>>([]);
   protected lastUpdated = signal<number>(0);
-  protected language = computed(() => this.userSettingsService.getSettings()().language);
+  protected userSettings = this.userSettingsService.getSettings();
   protected loading = signal<boolean>(false);
   protected submit$ = new Subject<void>();
 
