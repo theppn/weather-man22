@@ -12,7 +12,7 @@ section.form-card {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
   border-color: $light-grey;
   border-style: solid;
   border-width: $border-width-thin;
@@ -22,6 +22,14 @@ section.form-card {
 }
 
 form.form-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+div.form-checkboxes-container {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -54,12 +62,36 @@ div.form-success {
   @include success-style();
 }
 
-div.form-input > label {
+div.form-input > label.form-input-label, div.form-input > span {
   @include label-style();
 }
 
-div.form-input > input[type=checkbox] {
+div.form-input > label.form-input-checkbox-label {
+  @include label-checkbox-style();
+}
+
+div.form-input > label.form-input-checkbox-label > input[type=checkbox] {
   @include input-checkbox-style();
+}
+
+div.form-input > label.form-input-checkbox-label > span {
+  @include span-checkbox-style();
+}
+
+div.form-input > label.form-input-checkbox-label > span::before {
+  @include span-checkbox-style-before();
+}
+
+div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked + span {
+  @include span-checkbox-style-checked();
+}
+
+div.form-input > label.form-input-checkbox-label > input[type=checkbox]:focus + span {
+  @include span-checkbox-style-focused();
+}
+
+div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked + span::before {
+  @include span-checkbox-style-checked-before();
 }
 
 div.form-input > select {

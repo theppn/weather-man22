@@ -3,23 +3,49 @@
     <h1 class="title">{{ 'settings.title' | translate }}</h1>
     <span>{{ 'settings.description' | translate }}</span>
     <form [formRoot]="settingsForm" id="settingsForm" class="form-container">
-      <div class="form-input">
-        <label for="displayIcon" class="form-input-label">{{ 'settings.form.displayIcon' | translate }}</label> <input id="displayIcon" type="checkbox" [formField]="settingsForm.displayIcon">
-      </div>
-      <div class="form-input">
-        <label for="displayTemperature" class="form-input-label">{{ 'settings.form.displayTemperature' | translate }}</label> <input id="displayTemperature" type="checkbox" [formField]="settingsForm.displayTemperature">
-      </div>
-      <div class="form-input">
-        <label for="displayDescription" class="form-input-label">{{ 'settings.form.displayDescription' | translate }}</label> <input id="displayDescription" type="checkbox" [formField]="settingsForm.displayDescription">
-      </div>
-      <div class="form-input">
-        <label for="displayPressure" class="form-input-label">{{ 'settings.form.displayPressure' | translate }}</label> <input id="displayPressure" type="checkbox" [formField]="settingsForm.displayPressure">
-      </div>
-      <div class="form-input">
-        <label for="displayHumidity" class="form-input-label">{{ 'settings.form.displayHumidity' | translate }}</label> <input id="displayHumidity" type="checkbox" [formField]="settingsForm.displayHumidity">
-      </div>
-      <div class="form-input">
-        <label for="displayWind" class="form-input-label">{{ 'settings.form.displayWind' | translate }}</label> <input id="displayWind" type="checkbox" [formField]="settingsForm.displayWind">
+      <div class="form-checkboxes-container">
+        <div class="form-input">
+          <span >{{ 'settings.form.displayIcon' | translate }}</span>
+          <label for="displayIcon" class="form-input-checkbox-label">
+            <input id="displayIcon" type="checkbox" [formField]="settingsForm.displayIcon">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-input">
+          <span>{{ 'settings.form.displayTemperature' | translate }}</span>
+          <label for="displayTemperature" class="form-input-checkbox-label">
+            <input id="displayTemperature" type="checkbox" [formField]="settingsForm.displayTemperature">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-input">
+          <span>{{ 'settings.form.displayDescription' | translate }}</span>
+          <label for="displayDescription" class="form-input-checkbox-label">
+            <input id="displayDescription" type="checkbox" [formField]="settingsForm.displayDescription">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-input">
+          <span>{{ 'settings.form.displayPressure' | translate }}</span>
+          <label for="displayPressure" class="form-input-checkbox-label">
+            <input id="displayPressure" type="checkbox" [formField]="settingsForm.displayPressure">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-input">
+          <span>{{ 'settings.form.displayHumidity' | translate }}</span>
+          <label for="displayHumidity" class="form-input-checkbox-label">
+            <input id="displayHumidity" type="checkbox" [formField]="settingsForm.displayHumidity">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-input">
+          <span>{{ 'settings.form.displayWind' | translate }}</span>
+          <label for="displayWind" class="form-input-checkbox-label">
+            <input id="displayWind" type="checkbox" [formField]="settingsForm.displayWind">
+            <span class="slider"></span>
+          </label>
+        </div>
       </div>
       <div class="form-input">
         <label for="language" class="form-input-label">{{ 'settings.form.language' | translate }}</label> <select id="language" [formField]="settingsForm.language">

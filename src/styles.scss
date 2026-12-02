@@ -10,10 +10,15 @@ $border-width-thin: 1px;
 $border-width-thin: 2px;
 $border-radius-small: 10px;
 $border-radius-medium: 20px;
+$border-radius-big: 34px;
 
 // spacing
+$small-spacing: 5px;
 $medium-spacing: 10px;
 $big-spacing: 20px;
+
+// timing
+$quick-transition-duration: 0.4s;
 
 // colors
 $white: #FFFFFF;
@@ -91,15 +96,48 @@ $dark-green: #006400;
   font-size: $medium-font;
 }
 
-// mixin input checkbox styling
-@mixin input-checkbox-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
-  background-color: $bg-color;
-  color: $text-color;
-  border-color: $border-color;
-  border-width: $border-width-thin;
-  border-style: solid;
-  border-radius: $border-radius-small;
+// mixins for input checkbox styling into toggle switch
+@mixin label-checkbox-style() {
+  position: relative;
+  display: inline-block;
+  width: 2 * $very-big-font;
+  height: $very-big-font;
   margin-top: $medium-spacing;
-  padding: $medium-spacing;
-  font-size: $medium-font;
 }
+@mixin input-checkbox-style() {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+@mixin span-checkbox-style() {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $light-grey;
+  transition: $quick-transition-duration;
+  border-radius: $border-radius-big;
+}
+@mixin span-checkbox-style-before() {
+  position: absolute;
+  content: "";
+  height: $medium-font;
+  width: $medium-font;
+  left: $small-spacing;
+  bottom: $small-spacing;
+  background-color: $white;
+  transition: $quick-transition-duration;
+  border-radius: 50%;
+}
+@mixin span-checkbox-style-checked() {
+  background-color: $blue;
+}
+@mixin span-checkbox-style-focused() {
+  box-shadow: 0 0 1px $blue;
+}
+@mixin span-checkbox-style-checked-before() {
+  transform: translateX($big-font);
+}
+
