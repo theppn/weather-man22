@@ -24,13 +24,13 @@ $grey: #909090;
 $dark-grey: #505050;
 $black: black;
 $light-red: #FFB6C1;
-$medium-red: #FF0000;
+$red: #FF0000;
 $dark-red: #8B0000;
 $light-green: #90EE90;
-$medium-green: #008000;
+$green: #008000;
 $dark-green: #006400;
 
-// mixins button styling
+// mixin button styling
 @mixin button-style($bg-color: $light-grey, $text-color: $black, $border-color: $grey) {
   background-color: $bg-color;
   color: $text-color;
@@ -38,21 +38,27 @@ $dark-green: #006400;
   border-width: $border-width-medium;
   border-style: solid;
   border-radius: $border-radius-small;
-  margin-left: $medium-spacing;
-  margin-right: $medium-spacing;
+  margin: $medium-spacing;
   padding: $medium-spacing;
   font-size: $big-font;
   cursor: pointer;
 }
 
-//mixin label styling
+// mixin label styling
 @mixin label-style($text-color: $grey) {
   font-weight: bold;
   color: $text-color;
   font-size: $medium-font;
 }
 
-// mixing input text styling
+// mixin error message styling
+@mixin error-style($text-color: $red) {
+  color: $text-color;
+  font-size: $medium-font;
+  padding: $medium-spacing;
+}
+
+// mixin input text styling
 @mixin input-text-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
   background-color: $bg-color;
   color: $text-color;

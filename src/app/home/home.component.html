@@ -1,21 +1,23 @@
 <div class="page-container">
-  <div class="form">
+  <div class="form-card">
     <h1 class="title">{{ 'home.title' | translate }}</h1>
-    <div class="form-input">
-      <label for="city" class="form-input-label">{{ 'home.form.city' | translate }}</label> <input id="city" type="text" [formField]="locationForm.city">
-      @if (this.locationForm.city().invalid() && (this.locationForm.city().dirty() || this.locationForm.city().touched())) {
-      <div class="form-error">
-        {{ 'home.errors.invalidCity' | translate }}
-      </div>
-    }
-    </div>
-    <div class="form-input">
-      <label for="country" class="form-input-label">{{ 'home.form.country' | translate }}</label> <input id="country" type="text" [formField]="locationForm.countryCode">
-      @if (this.locationForm.countryCode().invalid() && (this.locationForm.countryCode().dirty() || this.locationForm.countryCode().touched())) {
+    <div class="form-container">
+      <div class="form-input">
+        <label for="city" class="form-input-label">{{ 'home.form.city' | translate }}</label> <input id="city" type="text" [formField]="locationForm.city">
+        @if (this.locationForm.city().invalid() && (this.locationForm.city().dirty() || this.locationForm.city().touched())) {
         <div class="form-error">
-          {{ 'home.errors.invalidCountryCode' | translate }}
+          {{ 'home.errors.invalidCity' | translate }}
         </div>
       }
+      </div>
+      <div class="form-input">
+        <label for="country" class="form-input-label">{{ 'home.form.country' | translate }}</label> <input id="country" type="text" [formField]="locationForm.countryCode">
+        @if (this.locationForm.countryCode().invalid() && (this.locationForm.countryCode().dirty() || this.locationForm.countryCode().touched())) {
+          <div class="form-error">
+            {{ 'home.errors.invalidCountryCode' | translate }}
+          </div>
+        }
+      </div>
     </div>
     <div class="form-buttons">
       <button id="submit" class="submit-button" [disabled]="loading()" (click)="onSubmit()">{{ 'home.form.submit' | translate }}</button>

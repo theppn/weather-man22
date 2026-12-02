@@ -8,7 +8,7 @@ div.page-container {
   width: 100%;
 }
 
-div.form {
+div.form-card {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -21,12 +21,20 @@ div.form {
   background: linear-gradient($light-blue, $white);
 }
 
+div.form-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
 div.form-input {
   padding: $medium-spacing;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: left;
+  align-items: flex-start;
 }
 
 div.form-buttons {
@@ -35,11 +43,11 @@ div.form-buttons {
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 div.form-error {
-  padding: $medium-spacing;
-  color: $medium-red
+  @include error-style();
 }
 
 div.form-input > label {
@@ -55,11 +63,11 @@ div.form-buttons > button {
 }
 
 div.form-buttons > button.submit-button {
-  @include button-style($bg-color: $light-green, $text-color: $dark-green, $border-color: $medium-green);
+  @include button-style($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
 }
 
 div.form-buttons > button.clear-button {
-  @include button-style($bg-color: $light-red, $text-color: $dark-red, $border-color: $medium-red);
+  @include button-style($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
 }
 
 div.result {
