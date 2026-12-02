@@ -23,6 +23,7 @@
     },
     "errors": {
       "requestError": "Request error",
+      "invalidResponse": "Invalid response",
       "invalidCity": "Invalid city",
       "invalidCountryCode": "Invalid country code (ex: fr, us, uk)"
     }

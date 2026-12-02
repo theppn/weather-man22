@@ -3,6 +3,7 @@ import { WeatherApiService } from '../services/weather-api.service';
 import { WeatherFormData } from '../models/weather-data';
 import { FormField, FormRoot, disabled, form, required } from '@angular/forms/signals';
 import { Tab } from '../models/tab';
+import { ErrorReason } from '../models/error-reason';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY, exhaustMap, finalize, Subject, tap } from 'rxjs';
 import { DatePipe } from '@angular/common';
@@ -32,7 +33,8 @@ export class HomeComponent {
       disabled(schemaPath.countryCode, { when: () => this.loading() });
     }
   );
-  protected error = signal<boolean>(false);
+  protected error = signal<ErrorReason | null>(null);
+  protected readonly ErrorReason = ErrorReason;
   protected tabs = signal<Array<Tab>>([]);
   protected lastUpdated = signal<number>(0);
   protected loading = signal<boolean>(false);
@@ -40,7 +42,7 @@ export class HomeComponent {
 
   private submitResult = toSignal(this.submit$.pipe(
     exhaustMap(() => {
-      this.error.set(false);
+      this.error.set(null);
       this.loading.set(true);
       return this.weatherApiService.getForecast(
         this.locationForm.city().value(),
@@ -48,11 +50,13 @@ export class HomeComponent {
       ).pipe(
         tap(data => {
           this.lastUpdated.set(Date.now());
-          this.tabs.set(this.weatherApiService.parseOpenWeatherData(data));
+          const result = this.weatherApiService.parseOpenWeatherData(data);
+          this.tabs.set(result.tabs);
+          this.error.set(result.error);
         }),
         finalize(() => this.loading.set(false)),
         catchError(err => {
-          this.error.set(true);
+          this.error.set(ErrorReason.RequestFailed);
           console.error('Error fetching weather data:', err);
           return EMPTY;
         })
@@ -91,6 +95,6 @@ export class HomeComponent {
     this.locationForm().reset();
     this.tabs.set([]);
     this.lastUpdated.set(0);
-    this.error.set(false);
+    this.error.set(null);
   }
 }

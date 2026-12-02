@@ -6,6 +6,7 @@ import { UserSettingsService } from './user-settings.service';
 import { OpenWeatherData, OpenWeatherResponse } from '../models/weather-data';
 import { Tab } from '../models/tab';
 import { Element as WeatherElement } from '../models/element';
+import { ErrorReason } from '../models/error-reason';
 
 @Service()
 export class WeatherApiService {
@@ -52,9 +53,9 @@ export class WeatherApiService {
    * @param {OpenWeatherData} data
    * @returns {Tab[]}
    */
-  parseOpenWeatherData(data: OpenWeatherData): Tab[] {
+  parseOpenWeatherData(data: OpenWeatherData): {tabs: Tab[], error: ErrorReason | null} {
     if (!this.isOpenWeatherDataValid(data)) {
-      return [];
+      return { tabs: [], error: ErrorReason.InvalidResponse };
     }
       const tabs: Array<Tab> = [];
       const step = 24 * 3600 * 1000;
@@ -94,6 +95,6 @@ export class WeatherApiService {
             tabs.push(currentTab);
           }
         }
-        return tabs;
+        return { tabs, error: null };
   }
 }

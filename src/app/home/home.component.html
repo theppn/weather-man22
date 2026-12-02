@@ -28,9 +28,14 @@
     @if (loading()) {
       <app-loading></app-loading>
     }
-    @if (this.error()) {
+    @if (this.error() === ErrorReason.RequestFailed) {
       <div role="alert" class="form-error">
         {{ 'home.errors.requestError' | translate }}
+      </div>
+    }
+    @if (this.error() === ErrorReason.InvalidResponse) {
+      <div role="alert" class="form-error">
+        {{ 'home.errors.invalidResponse' | translate }}
       </div>
     }
     @if (this.lastUpdated()) {
