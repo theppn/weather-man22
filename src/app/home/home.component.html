@@ -1,6 +1,7 @@
 <main class="page-container">
   <section class="form-card">
     <h1 class="title">{{ 'home.title' | translate }}</h1>
+    <span>{{ 'home.description' | translate }}</span>
     <form [formRoot]="locationForm" id="locationForm" class="form-container">
       <div class="form-input">
         <label for="city" class="form-input-label">{{ 'home.form.city' | translate }}</label> <input id="city" type="text" [formField]="locationForm.city">
@@ -40,7 +41,7 @@
     }
     @if (this.lastUpdated()) {
       <div class="lastUpdated">
-        {{ 'home.form.lastUpdated' | translate:{ date: lastUpdated() | date:'fullDate':'fr' } }}
+        {{ 'home.form.lastUpdated' | translate:{ date: lastUpdated() | date:'fullDate':'':language() } }}
       </div>
     }
   </section>

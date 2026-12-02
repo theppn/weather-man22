@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { WeatherApiService } from '../services/weather-api.service';
 import { WeatherFormData } from '../models/weather-data';
 import { FormField, FormRoot, disabled, form, required } from '@angular/forms/signals';
@@ -10,6 +10,7 @@ import { DatePipe } from '@angular/common';
 import { TabComponent } from '../tab/tab.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LoadingComponent } from '../loading/loading.component';
+import { UserSettingsService } from '../services/user-settings.service';
 
 @Component({
   selector: 'app-home',
@@ -20,6 +21,7 @@ import { LoadingComponent } from '../loading/loading.component';
 })
 export class HomeComponent {
   private weatherApiService = inject(WeatherApiService);
+  private userSettingsService = inject(UserSettingsService);
   private locationFormData = signal<WeatherFormData>({
     city: '',
     countryCode: ''
@@ -37,6 +39,7 @@ export class HomeComponent {
   protected readonly ErrorReason = ErrorReason;
   protected tabs = signal<Array<Tab>>([]);
   protected lastUpdated = signal<number>(0);
+  protected language = computed(() => this.userSettingsService.getSettings()().language);
   protected loading = signal<boolean>(false);
   protected submit$ = new Subject<void>();
 

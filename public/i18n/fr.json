@@ -15,6 +15,7 @@
   },
   "home": {
     "title": "Prévisions météo",
+    "description": "Entrez une villle et un code de pays pour obtenir les prévisions météo",
     "form": {
       "city": "Ville",
       "country": "Pays",

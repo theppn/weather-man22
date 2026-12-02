@@ -15,6 +15,7 @@
   },
   "home": {
     "title": "Weather forecast",
+    "description": "Enter a city and a country code to get a weather forecast",
     "form": {
       "city": "City",
       "country": "Country",

@@ -60,6 +60,7 @@ $dark-green: #006400;
 
 // mixin form container
 @mixin form-container() {
+  margin-top: $big-spacing;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
