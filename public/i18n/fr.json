@@ -4,7 +4,10 @@
     "yes": "Oui",
     "no": "Non",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "errors": {
+      "required": "Ce champ est requis."
+    }
   },
   "menu": {
     "home": "Accueil",
@@ -32,13 +35,24 @@
     "title": "Paramètres",
     "description": "Configurez vos paramètres d'affichage et de langue.",
     "form": {
+      "displayIcon": "Afficher l'icône",
       "displayHumidity": "Afficher l'humidité",
       "displayWind": "Afficher le vent",
       "displayPressure": "Afficher la pression",
       "displayDescription": "Afficher la description",
+      "displayTemperature": "Afficher la température",
       "units": "Unités",
-      "language": "Langue"
-    }
+      "language": "Langue",
+      "french": "Français",
+      "english": "Anglais",
+      "metric": "Métrique",
+      "imperial": "Impérial"
+    },
+    "errors": {
+      "invalidInput": "Données d'entrée invalides",
+      "storageUnavailable": "Le stockage local n'est pas disponible. Les paramètres ne peuvent pas être enregistrés de façon persistante."
+    },
+    "success": "Paramètres enregistrés avec succès."
   },
   "tabs": {
     "details": "Détails",

@@ -1,6 +1,7 @@
 import { Service, signal, Signal, WritableSignal } from '@angular/core';
 import { UserSettings } from '../models/user-settings';
 import { environment } from '../../environments/environment';
+import { ErrorReason } from '../models/error-reason';
 
 @Service()
 export class UserSettingsService {
@@ -12,13 +13,16 @@ export class UserSettingsService {
     displayHumidity: environment.userDefaultSettings.displayHumidity,
     displayWind: environment.userDefaultSettings.displayWind,
     language: environment.userDefaultSettings.language as 'fr' | 'en',
-    units: environment.userDefaultSettings.units as 'metric' | 'imperial',
-    maxEntries: environment.userDefaultSettings.maxEntries
+    units: environment.userDefaultSettings.units as 'metric' | 'imperial'
   };
-
   private settings: WritableSignal<UserSettings> = signal(this.defaultSettings);
+  private isStorageAvailable: boolean = this.checkIsLocalStorageAvailable();
 
-  loadSettings(): UserSettings {
+  loadSettingsFromStorage(): UserSettings {
+    if (!this.isStorageAvailable) {
+      this.settings.set(this.defaultSettings);
+      return this.settings();
+    }
     try {
       const storedSettings = localStorage.getItem('userSettings');
       if (storedSettings) {
@@ -28,23 +32,23 @@ export class UserSettingsService {
         }
       }
     } catch {
-      // Keep the in-memory defaults if storage is unavailable or data is invalid.
-      alert('Unable to load settings. Browser storage unavailable or data is invalid. Using default settings.');
       this.settings.set(this.defaultSettings);
     }
-
     return this.settings();
   }
 
-  saveSettings(settings: UserSettings): void {
+  saveSettings(settings: UserSettings): ErrorReason | null {
     this.settings.set(settings);
-
+    if (!this.isUserSettings(settings)) {
+      return ErrorReason.InvalidInput;
+    }
+    this.settings.set(settings);
     try {
       localStorage.setItem('userSettings', JSON.stringify(settings));
     } catch {
-      alert('Unable to save settings. Please check your browser storage settings.');
-      // The settings remain available in memory if storage is unavailable or full.
+      return ErrorReason.StorageUnavailable;
     }
+    return null;
   }
 
   getSettings(): Signal<UserSettings> {
@@ -64,7 +68,17 @@ export class UserSettingsService {
       && typeof settings.displayHumidity === 'boolean'
       && typeof settings.displayWind === 'boolean'
       && (settings.language === 'fr' || settings.language === 'en')
-      && (settings.units === 'metric' || settings.units === 'imperial')
-      && typeof settings.maxEntries === 'number';
+      && (settings.units === 'metric' || settings.units === 'imperial');
+  }
+
+  private checkIsLocalStorageAvailable(): boolean {
+    try {
+      const key = '__this_is_only_a_storage_test__';
+      localStorage.setItem(key, 'test');
+      localStorage.removeItem(key);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 }

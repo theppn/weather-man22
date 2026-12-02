@@ -33,7 +33,7 @@ export const appConfig: ApplicationConfig = {
       // `lang` and `fallbackLang` from provideTranslateService() are already applied;
       // call addLangs() to register additional languages the user can switch to.
       translate.addLangs(['fr', 'en']);
-      translate.use(userSettingsService.loadSettings().language);
+      translate.use(userSettingsService.loadSettingsFromStorage().language);
     })
   ]
 };

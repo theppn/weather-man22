@@ -32,7 +32,7 @@ describe('UserSettingsService', () => {
 
   it('should load default settings when localStorage is empty', () => {
     const defaultSettings = environment.userDefaultSettings;
-    const settings = service.loadSettings();
+    const settings = service.loadSettingsFromStorage();
     expect(settings.displayIcon).toBe(defaultSettings.displayIcon);
     expect(settings.displayTemperature).toBe(defaultSettings.displayTemperature);
     expect(settings.displayDescription).toBe(defaultSettings.displayDescription);
@@ -41,13 +41,12 @@ describe('UserSettingsService', () => {
     expect(settings.displayWind).toBe(defaultSettings.displayWind);
     expect(settings.language).toBe(defaultSettings.language);
     expect(settings.units).toBe(defaultSettings.units);
-    expect(settings.maxEntries).toBe(defaultSettings.maxEntries);
   });
 
   it('should load default settings when localStorage contains invalid data', () => {
     store['userSettings'] = 'invalid JSON';
     const defaultSettings = environment.userDefaultSettings;
-    const settings = service.loadSettings();
+    const settings = service.loadSettingsFromStorage();
     expect(settings.displayIcon).toBe(defaultSettings.displayIcon);
     expect(settings.displayTemperature).toBe(defaultSettings.displayTemperature);
     expect(settings.displayDescription).toBe(defaultSettings.displayDescription);
@@ -56,7 +55,6 @@ describe('UserSettingsService', () => {
     expect(settings.displayWind).toBe(defaultSettings.displayWind);
     expect(settings.language).toBe(defaultSettings.language);
     expect(settings.units).toBe(defaultSettings.units);
-    expect(settings.maxEntries).toBe(defaultSettings.maxEntries);
   });
 
   it('should load default settings when localStorage is unavailable', () => {
@@ -65,7 +63,7 @@ describe('UserSettingsService', () => {
     });
 
     const defaultSettings = environment.userDefaultSettings;
-    const settings = service.loadSettings();
+    const settings = service.loadSettingsFromStorage();
     expect(settings.displayIcon).toBe(defaultSettings.displayIcon);
     expect(settings.displayTemperature).toBe(defaultSettings.displayTemperature);
     expect(settings.displayDescription).toBe(defaultSettings.displayDescription);
@@ -74,7 +72,6 @@ describe('UserSettingsService', () => {
     expect(settings.displayWind).toBe(defaultSettings.displayWind);
     expect(settings.language).toBe(defaultSettings.language);
     expect(settings.units).toBe(defaultSettings.units);
-    expect(settings.maxEntries).toBe(defaultSettings.maxEntries);
   });
 
   it('should load stored settings from localStorage', () => {
@@ -86,11 +83,10 @@ describe('UserSettingsService', () => {
       displayHumidity: false,
       displayWind: false,
       language: 'fr',
-      units: 'imperial',
-      maxEntries: 10
+      units: 'imperial'
     };
     store['userSettings'] = JSON.stringify(storedSettings);
-    const settings = service.loadSettings();
+    const settings = service.loadSettingsFromStorage();
     expect(settings).toEqual(storedSettings);
   });
 
@@ -103,8 +99,7 @@ describe('UserSettingsService', () => {
       displayHumidity: true,
       displayWind: true,
       language: 'fr',
-      units: 'metric',
-      maxEntries: 20
+      units: 'metric'
     };
     service.saveSettings(savedSettings);
     expect(service.getSettings()()).toEqual(savedSettings);

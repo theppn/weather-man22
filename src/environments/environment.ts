@@ -12,7 +12,6 @@ export const environment = {
     displayHumidity: true,
     displayWind: true,
     units: 'metric',
-    language: 'en',
-    maxEntries: 40
+    language: 'en'
   }
 };

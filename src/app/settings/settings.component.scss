@@ -1,4 +1,84 @@
-/* Settings component styles (SCSS ready) */
-.settings {
-  padding: 1rem;
+@import '../../styles.scss';
+
+main.page-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+section.form-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  border-color: $light-grey;
+  border-style: solid;
+  border-width: $border-width-thin;
+  padding: $medium-spacing;
+  border-radius: $border-radius-medium;
+  background: linear-gradient($light-blue, $white);
+}
+
+form.form-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+div.form-input {
+  padding: $medium-spacing;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+div.form-buttons {
+  padding: $medium-spacing;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+div.form-error {
+  @include error-style();
+}
+
+div.form-success {
+  @include success-style();
+}
+
+div.form-input > label {
+  @include label-style();
+}
+
+div.form-input > input[type=checkbox] {
+  @include input-checkbox-style();
+}
+
+div.form-input > select {
+  @include input-select-style();
+}
+
+div.form-buttons > button {
+  @include button-style();
+}
+
+div.form-buttons > button.submit-button {
+  @include button-style($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
+}
+
+div.form-buttons > button.cancel-button {
+  @include button-style($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
+}
+
+section.result {
+  margin-top: $big-spacing;
+  width: 100%;
 }

@@ -58,8 +58,41 @@ $dark-green: #006400;
   padding: $medium-spacing;
 }
 
+// mixin success message styling
+@mixin success-style($text-color: $green) {
+  color: $text-color;
+  font-size: $medium-font;
+  padding: $medium-spacing;
+}
+
 // mixin input text styling
 @mixin input-text-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+  border-width: $border-width-thin;
+  border-style: solid;
+  border-radius: $border-radius-small;
+  margin-top: $medium-spacing;
+  padding: $medium-spacing;
+  font-size: $medium-font;
+}
+
+// mixin input select styling
+@mixin input-select-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+  border-width: $border-width-thin;
+  border-style: solid;
+  border-radius: $border-radius-small;
+  margin-top: $medium-spacing;
+  padding: $medium-spacing;
+  font-size: $medium-font;
+}
+
+// mixin input checkbox styling
+@mixin input-checkbox-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
   background-color: $bg-color;
   color: $text-color;
   border-color: $border-color;

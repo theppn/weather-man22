@@ -4,7 +4,10 @@
     "yes": "Yes",
     "no": "No",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "errors": {
+      "required": "This field is required."
+    }
   },
   "menu": {
     "home": "Home",
@@ -32,13 +35,24 @@
     "title": "Settings",
     "description": "Configure your display and language settings.",
     "form": {
+      "displayIcon": "Display icon",
       "displayHumidity": "Display humidity",
       "displayWind": "Display wind",
       "displayPressure": "Display pressure",
       "displayDescription": "Display description",
+      "displayTemperature": "Display temperature",
       "units": "Units",
-      "language": "Language"
-    }
+      "language": "Language",
+      "french": "French",
+      "english": "English",
+      "metric": "Metric",
+      "imperial": "Imperial"
+    },
+    "errors": {
+      "invalidInput": "Invalid input data",
+      "storageUnavailable": "Local storage is not available. Settings cannot be saved persistently."
+    },
+    "success": "Settings saved successfully."
   },
   "tabs": {
     "details": "Details",

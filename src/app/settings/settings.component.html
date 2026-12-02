@@ -1,4 +1,67 @@
-<section class="settings">
-  <h2>Settings</h2>
-  <p>Configure your display and language preferences.</p>
-</section>
+<main class="page-container">
+  <section class="form-card">
+    <h1 class="title">{{ 'settings.title' | translate }}</h1>
+    <span>{{ 'settings.description' | translate }}</span>
+    <form [formRoot]="settingsForm" id="settingsForm" class="form-container">
+      <div class="form-input">
+        <label for="displayIcon" class="form-input-label">{{ 'settings.form.displayIcon' | translate }}</label> <input id="displayIcon" type="checkbox" [formField]="settingsForm.displayIcon">
+      </div>
+      <div class="form-input">
+        <label for="displayTemperature" class="form-input-label">{{ 'settings.form.displayTemperature' | translate }}</label> <input id="displayTemperature" type="checkbox" [formField]="settingsForm.displayTemperature">
+      </div>
+      <div class="form-input">
+        <label for="displayDescription" class="form-input-label">{{ 'settings.form.displayDescription' | translate }}</label> <input id="displayDescription" type="checkbox" [formField]="settingsForm.displayDescription">
+      </div>
+      <div class="form-input">
+        <label for="displayPressure" class="form-input-label">{{ 'settings.form.displayPressure' | translate }}</label> <input id="displayPressure" type="checkbox" [formField]="settingsForm.displayPressure">
+      </div>
+      <div class="form-input">
+        <label for="displayHumidity" class="form-input-label">{{ 'settings.form.displayHumidity' | translate }}</label> <input id="displayHumidity" type="checkbox" [formField]="settingsForm.displayHumidity">
+      </div>
+      <div class="form-input">
+        <label for="displayWind" class="form-input-label">{{ 'settings.form.displayWind' | translate }}</label> <input id="displayWind" type="checkbox" [formField]="settingsForm.displayWind">
+      </div>
+      <div class="form-input">
+        <label for="language" class="form-input-label">{{ 'settings.form.language' | translate }}</label> <select id="language" [formField]="settingsForm.language">
+          <option value="en">{{ 'settings.form.english' | translate }}</option>
+          <option value="fr">{{ 'settings.form.french' | translate }}</option>
+        </select>
+        @if (this.settingsForm.language().invalid() && (this.settingsForm.language().dirty() || this.settingsForm.language().touched())) {
+          <div role="alert" class="form-error">
+            {{ 'common.errors.required' | translate }}
+          </div>
+        }
+      </div>
+      <div class="form-input">
+        <label for="units" class="form-input-label">{{ 'settings.form.units' | translate }}</label> <select id="units" [formField]="settingsForm.units">
+          <option value="metric">{{ 'settings.form.metric' | translate }}</option>
+          <option value="imperial">{{ 'settings.form.imperial' | translate }}</option>
+        </select>
+        @if (this.settingsForm.units().invalid() && (this.settingsForm.units().dirty() || this.settingsForm.units().touched())) {
+          <div role="alert" class="form-error">
+            {{ 'common.errors.required' | translate }}
+          </div>
+        }
+      </div>
+    </form>
+    <div role="toolbar" class="form-buttons">
+      <button type="submit" form="settingsForm" id="submit" class="submit-button" (click)="onSubmit()">{{ 'common.save' | translate }}</button>
+      <button id="cancel" class="cancel-button" (click)="onCancel()">{{ 'common.cancel' | translate }}</button>
+    </div>
+    @if (this.error() === ErrorReason.InvalidInput) {
+      <div role="alert" class="form-error">
+        {{ 'settings.errors.invalidInput' | translate }}
+      </div>
+    }
+    @if (this.error() === ErrorReason.StorageUnavailable) {
+      <div role="alert" class="form-error">
+        {{ 'settings.errors.storageUnavailable' | translate }}
+      </div>
+    }
+    @if (this.success()) {
+      <div role="alert" class="form-success">
+        {{ 'settings.success' | translate }}
+      </div>
+    }
+  </section>
+</main>

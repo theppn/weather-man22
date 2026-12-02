@@ -7,5 +7,4 @@ export interface UserSettings {
   displayWind: boolean;
   language: 'fr' | 'en';
   units: 'metric' | 'imperial';
-  maxEntries: number;
 }
