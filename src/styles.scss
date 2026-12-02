@@ -35,8 +35,59 @@ $light-green: #90EE90;
 $green: #008000;
 $dark-green: #006400;
 
+// mixin main page container
+@mixin main-page-container() {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+// mixin section form card
+@mixin section-form-card() {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-color: $light-grey;
+  border-style: solid;
+  border-width: $border-width-thin;
+  padding: $medium-spacing;
+  border-radius: $border-radius-medium;
+  background: linear-gradient($light-blue, $white);
+}
+
+// mixin form container
+@mixin form-container() {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+// mixin form input
+@mixin form-input() {
+  padding: $medium-spacing;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+// mixin form buttons container
+@mixin form-buttons-container() {
+  padding: $medium-spacing;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
 // mixin button styling
-@mixin button-style($bg-color: $light-grey, $text-color: $black, $border-color: $grey) {
+@mixin button($bg-color: $light-grey, $text-color: $black, $border-color: $grey) {
   background-color: $bg-color;
   color: $text-color;
   border-color: $border-color;
@@ -50,21 +101,21 @@ $dark-green: #006400;
 }
 
 // mixin label styling
-@mixin label-style($text-color: $grey) {
+@mixin label($text-color: $grey) {
   font-weight: bold;
   color: $text-color;
   font-size: $medium-font;
 }
 
 // mixin error message styling
-@mixin error-style($text-color: $red) {
+@mixin error($text-color: $red) {
   color: $text-color;
   font-size: $medium-font;
   padding: $medium-spacing;
 }
 
 // mixin success message styling
-@mixin success-style($text-color: $green) {
+@mixin success($text-color: $green) {
   color: $text-color;
   font-size: $medium-font;
   padding: $medium-spacing;
@@ -84,7 +135,7 @@ $dark-green: #006400;
 }
 
 // mixin input select styling
-@mixin input-select-style($bg-color: $white, $text-color: $black, $border-color: $grey) {
+@mixin input-select($bg-color: $white, $text-color: $black, $border-color: $grey) {
   background-color: $bg-color;
   color: $text-color;
   border-color: $border-color;
@@ -97,19 +148,19 @@ $dark-green: #006400;
 }
 
 // mixins for input checkbox styling into toggle switch
-@mixin label-checkbox-style() {
+@mixin label-checkbox() {
   position: relative;
   display: inline-block;
   width: 2 * $very-big-font;
   height: $very-big-font;
   margin-top: $medium-spacing;
 }
-@mixin input-checkbox-style() {
+@mixin input-checkbox() {
   opacity: 0;
   width: 0;
   height: 0;
 }
-@mixin span-checkbox-style() {
+@mixin span-checkbox() {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -120,7 +171,7 @@ $dark-green: #006400;
   transition: $quick-transition-duration;
   border-radius: $border-radius-big;
 }
-@mixin span-checkbox-style-before() {
+@mixin span-checkbox-before() {
   position: absolute;
   content: "";
   height: $medium-font;
@@ -131,13 +182,19 @@ $dark-green: #006400;
   transition: $quick-transition-duration;
   border-radius: 50%;
 }
-@mixin span-checkbox-style-checked() {
+@mixin span-checkbox-checked() {
   background-color: $blue;
 }
-@mixin span-checkbox-style-focused() {
+@mixin span-checkbox-focus() {
   box-shadow: 0 0 1px $blue;
 }
 @mixin span-checkbox-style-checked-before() {
   transform: translateX($big-font);
+}
+
+// mixin section results
+@mixin section-results() {
+  margin-top: $big-spacing;
+  width: 100%;
 }
 

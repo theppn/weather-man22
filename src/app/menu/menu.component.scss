@@ -17,5 +17,5 @@ nav.menu-buttons {
 }
 
 button {
-  @include button-style();
+  @include button();
 }

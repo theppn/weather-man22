@@ -1,32 +1,15 @@
 @import '../../styles.scss';
 
 main.page-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
+  @include main-page-container();
 }
 
 section.form-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  border-color: $light-grey;
-  border-style: solid;
-  border-width: $border-width-thin;
-  padding: $medium-spacing;
-  border-radius: $border-radius-medium;
-  background: linear-gradient($light-blue, $white);
+  @include section-form-card();
 }
 
 form.form-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  @include form-container();
 }
 
 div.form-checkboxes-container {
@@ -38,56 +21,47 @@ div.form-checkboxes-container {
 }
 
 div.form-input {
-  padding: $medium-spacing;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  @include form-input();
 }
 
-div.form-buttons {
-  padding: $medium-spacing;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+div.form-buttons-container {
+  @include form-buttons-container();
 }
 
 div.form-error {
-  @include error-style();
+  @include error();
 }
 
 div.form-success {
-  @include success-style();
+  @include success();
 }
 
 div.form-input > label.form-input-label, div.form-input > span {
-  @include label-style();
+  @include label();
 }
 
 div.form-input > label.form-input-checkbox-label {
-  @include label-checkbox-style();
+  @include label-checkbox();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox] {
-  @include input-checkbox-style();
+  @include input-checkbox();
 }
 
 div.form-input > label.form-input-checkbox-label > span {
-  @include span-checkbox-style();
+  @include span-checkbox();
 }
 
 div.form-input > label.form-input-checkbox-label > span::before {
-  @include span-checkbox-style-before();
+  @include span-checkbox-before();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked + span {
-  @include span-checkbox-style-checked();
+  @include span-checkbox-checked();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox]:focus + span {
-  @include span-checkbox-style-focused();
+  @include span-checkbox-focus();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked + span::before {
@@ -95,22 +69,21 @@ div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked 
 }
 
 div.form-input > select {
-  @include input-select-style();
+  @include input-select();
 }
 
-div.form-buttons > button {
-  @include button-style();
+div.form-buttons-container > button {
+  @include button();
 }
 
-div.form-buttons > button.submit-button {
-  @include button-style($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
+div.form-buttons-container > button.submit-button {
+  @include button($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
 }
 
-div.form-buttons > button.cancel-button {
-  @include button-style($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
+div.form-buttons-container > button.cancel-button {
+  @include button($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
 }
 
 section.result {
-  margin-top: $big-spacing;
-  width: 100%;
+  @include section-results();
 }

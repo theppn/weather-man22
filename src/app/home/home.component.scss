@@ -1,76 +1,49 @@
 @import '../../styles.scss';
 
 main.page-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
+  @include main-page-container();
 }
 
 section.form-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  border-color: $light-grey;
-  border-style: solid;
-  border-width: $border-width-thin;
-  padding: $medium-spacing;
-  border-radius: $border-radius-medium;
-  background: linear-gradient($light-blue, $white);
+  @include section-form-card();
 }
 
 form.form-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  @include form-container();
 }
 
 div.form-input {
-  padding: $medium-spacing;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+  @include form-input();
 }
 
-div.form-buttons {
-  padding: $medium-spacing;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+div.form-buttons-container {
+  @include form-buttons-container();
 }
 
 div.form-error {
-  @include error-style();
+  @include error();
 }
 
 div.form-input > label {
-  @include label-style();
+  @include label();
 }
 
 div.form-input > input[type=text] {
   @include input-text-style();
 }
 
-div.form-buttons > button {
-  @include button-style();
+div.form-buttons-container > button {
+  @include button();
 }
 
-div.form-buttons > button.submit-button {
-  @include button-style($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
+div.form-buttons-container > button.submit-button {
+  @include button($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
 }
 
-div.form-buttons > button.clear-button {
-  @include button-style($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
+div.form-buttons-container > button.clear-button {
+  @include button($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
 }
 
 section.result {
-  margin-top: $big-spacing;
-  width: 100%;
+  @include section-results();
 }

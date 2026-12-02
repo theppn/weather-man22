@@ -19,7 +19,7 @@
           }
       </div>
     </form>
-    <div role="toolbar" class="form-buttons">
+    <div role="toolbar" class="form-buttons-container">
       <button type="submit" form="locationForm" id="submit" class="submit-button" [disabled]="loading()" (click)="onSubmit()">{{ 'home.form.submit' | translate }}</button>
       <button id="putParis" class="form-button" [disabled]="loading()" (click)="putParis()">{{ 'home.form.putParis' | translate }}</button>
       <button id="putMontreal" class="form-button" [disabled]="loading()" (click)="putMontreal()">{{ 'home.form.putMontreal' | translate }}</button>
