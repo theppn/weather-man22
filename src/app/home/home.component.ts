@@ -57,7 +57,6 @@ export class HomeComponent {
         finalize(() => this.loading.set(false)),
         catchError(err => {
           this.error.set(ErrorReason.RequestFailed);
-          console.error('Error fetching weather data:', err);
           return EMPTY;
         })
       );
