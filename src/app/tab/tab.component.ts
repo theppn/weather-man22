@@ -14,7 +14,7 @@ import { UserSettingsService } from '../services/user-settings.service';
 export class TabComponent {
   private userSettingsService = inject(UserSettingsService);
   protected userSettings = this.userSettingsService.getSettings();
-  data = input.required<Tab>() ;
+  data = input<Tab>();
   show = signal(false);
 
   /**
