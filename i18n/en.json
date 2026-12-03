@@ -1,0 +1,68 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "cancel": "Cancel",
+    "errors": {
+      "required": "This field is required."
+    }
+  },
+  "menu": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Weather forecast",
+    "description": "Enter a city and a country code to get a weather forecast",
+    "form": {
+      "city": "City",
+      "country": "Country",
+      "submit": "Submit",
+      "clear" : "Clear",
+      "putParis" : "Put Paris",
+      "putMontreal" : "Put Montreal",
+      "lastUpdated": "Last updated: {{date}}"
+    },
+    "errors": {
+      "requestError": "Request error",
+      "invalidResponse": "Invalid response",
+      "invalidCity": "Invalid city",
+      "invalidCountryCode": "Invalid country code (ex: fr, us, uk)"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Configure your display and language settings.",
+    "form": {
+      "displayIcon": "Display icon",
+      "displayHumidity": "Display humidity",
+      "displayWind": "Display wind",
+      "displayPressure": "Display pressure",
+      "displayDescription": "Display description",
+      "displayTemperature": "Display temperature",
+      "units": "Units",
+      "language": "Language",
+      "french": "French",
+      "english": "English",
+      "metric": "Metric",
+      "imperial": "Imperial"
+    },
+    "previewDescription": "Preview of the weather card",
+    "errors": {
+      "invalidInput": "Invalid input data",
+      "invalidLanguage": "Choose English or French.",
+      "invalidUnits": "Choose metric or imperial units.",
+      "storageUnavailable": "Local storage is not available. Settings cannot be saved persistently."
+    },
+    "success": "Settings saved successfully."
+  },
+  "tabs": {
+    "details": "Details",
+    "description": "Description",
+    "pressure": "Pressure",
+    "humidity": "Humidity",
+    "wind": "Wind"
+  }
+}
