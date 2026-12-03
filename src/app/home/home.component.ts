@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { WeatherApiService } from '../services/weather-api.service';
 import { WeatherFormData } from '../models/weather-data';
-import { FormField, FormRoot, disabled, form, required } from '@angular/forms/signals';
+import { FormField, FormRoot, disabled, form, required, submit as submitForm } from '@angular/forms/signals';
 import { Tab } from '../models/tab';
 import { ErrorReason } from '../models/error-reason';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -33,6 +33,13 @@ export class HomeComponent {
       disabled(schemaPath.city, { when: () => this.loading() });
       required(schemaPath.countryCode);
       disabled(schemaPath.countryCode, { when: () => this.loading() });
+    },
+    {
+      submission: {
+        action: async () => {
+          this.submit$.next();
+        }
+      }
     }
   );
   protected error = signal<ErrorReason | null>(null);
@@ -70,14 +77,14 @@ export class HomeComponent {
    * triggers submission of location
    * */
   onSubmit() {
-    this.submit$.next();
+    submitForm(this.locationForm);
   }
 
   /**
    * puts values to quickly test Paris
    */
   putParis() {
-    this.locationForm().value.set({ city: 'Paris', countryCode: 'fr' });
+    this.locationForm().reset({ city: 'Paris', countryCode: 'fr' });
     this.onSubmit();
   }
 
@@ -85,7 +92,7 @@ export class HomeComponent {
    * puts values to quickly test Montreal
    */
   putMontreal() {
-    this.locationForm().value.set({ city: 'Montreal', countryCode: 'ca' });
+    this.locationForm().reset({ city: 'Montreal', countryCode: 'ca' });
     this.onSubmit();
   }
 
@@ -93,8 +100,7 @@ export class HomeComponent {
    * clears location form
    */
   clear() {
-    this.locationForm().value.set({ city: '', countryCode: '' });
-    this.locationForm().reset();
+    this.locationForm().reset({ city: '', countryCode: '' });
     this.tabs.set([]);
     this.lastUpdated.set(0);
     this.error.set(null);
