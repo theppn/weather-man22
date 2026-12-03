@@ -1,15 +1,15 @@
-@import '../../styles.scss';
+@use '../../styles.scss' as s;
 
 main.page-container {
-  @include main-page-container();
+  @include s.main-page-container();
 }
 
 section.form-card {
-  @include section-form-card();
+  @include s.section-form-card();
 }
 
 form.form-container {
-  @include form-container();
+  @include s.form-container();
 }
 
 div.form-checkboxes-container {
@@ -21,69 +21,69 @@ div.form-checkboxes-container {
 }
 
 div.form-input {
-  @include form-input();
+  @include s.form-input();
 }
 
 div.form-buttons-container {
-  @include form-buttons-container();
+  @include s.form-buttons-container();
 }
 
 div.form-error {
-  @include error();
+  @include s.error();
 }
 
 div.form-success {
-  @include success();
+  @include s.success();
 }
 
 div.form-input > label.form-input-label, div.form-input > span {
-  @include label();
+  @include s.label();
 }
 
 div.form-input > label.form-input-checkbox-label {
-  @include label-checkbox();
+  @include s.label-checkbox();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox] {
-  @include input-checkbox();
+  @include s.input-checkbox();
 }
 
 div.form-input > label.form-input-checkbox-label > span {
-  @include span-checkbox();
+  @include s.span-checkbox();
 }
 
 div.form-input > label.form-input-checkbox-label > span::before {
-  @include span-checkbox-before();
+  @include s.span-checkbox-before();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked + span {
-  @include span-checkbox-checked();
+  @include s.span-checkbox-checked();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox]:focus + span {
-  @include span-checkbox-focus();
+  @include s.span-checkbox-focus();
 }
 
 div.form-input > label.form-input-checkbox-label > input[type=checkbox]:checked + span::before {
-  @include span-checkbox-style-checked-before();
+  @include s.span-checkbox-style-checked-before();
 }
 
 div.form-input > select {
-  @include input-select();
+  @include s.input-select();
 }
 
 div.form-buttons-container > button {
-  @include button();
+  @include s.button();
 }
 
 div.form-buttons-container > button.submit-button {
-  @include button($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
+  @include s.button($bg-color: s.$light-green, $text-color: s.$dark-green, $border-color: s.$green);
 }
 
 div.form-buttons-container > button.cancel-button {
-  @include button($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
+  @include s.button($bg-color: s.$light-red, $text-color: s.$dark-red, $border-color: s.$red);
 }
 
 section.result {
-  @include section-results();
+  @include s.section-results();
 }

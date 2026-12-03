@@ -1,4 +1,4 @@
-@import "../../styles.scss";
+@use "../../styles.scss" as s;
 
 section.tab-container {
   display: flex;
@@ -13,14 +13,14 @@ button.tab-title-container {
   top: 0px;
   width: 100%;
   text-align: center;
-  font-size: $big-font;
-  background-color: $white;
-  color: $grey;
-  border-color: $light-grey;
-  border-width: $border-width-thin;
+  font-size: s.$big-font;
+  background-color: s.$white;
+  color: s.$grey;
+  border-color: s.$light-grey;
+  border-width: s.$border-width-thin;
   border-style: solid;
-  border-radius: $border-radius-medium;
-  padding: $medium-spacing;
+  border-radius: s.$border-radius-medium;
+  padding: s.$medium-spacing;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -31,18 +31,18 @@ button.tab-title-container {
 button.tab-title-container-up::after, button.tab-title-container-up::before {
   display: inline-block;
   content: "";
-  width: $big-font;
-  height: $big-font;
-  background-color: $grey;
+  width: s.$big-font;
+  height: s.$big-font;
+  background-color: s.$grey;
   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);;
 }
 
 button.tab-title-container-down::after, button.tab-title-container-down::before {
   display: inline-block;
   content: "";
-  width: $big-font;
-  height: $big-font;
-  background-color: $grey;
+  width: s.$big-font;
+  height: s.$big-font;
+  background-color: s.$grey;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -54,15 +54,15 @@ div.tab-info-container {
   align-items: flex-start;
   flex-grow: 1;
   width: 100%;
-  padding-top: $medium-spacing
+  padding-top: s.$medium-spacing
 }
 
 .element {
-  margin-bottom: $medium-spacing;
-  margin-left: $medium-spacing;
+  margin-bottom: s.$medium-spacing;
+  margin-left: s.$medium-spacing;
 }
 
 .blank {
   width: 100%;
-  height: $medium-spacing;
+  height: s.$medium-spacing;
 }

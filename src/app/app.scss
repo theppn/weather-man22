@@ -1,9 +1,9 @@
-@import "../styles.scss";
+@use "../styles.scss" as s;
 
 app-menu {
-  margin-top: $medium-spacing;
+  margin-top: s.$medium-spacing;
   position: sticky;
-  bottom: $medium-spacing;
+  bottom: s.$medium-spacing;
   width: fit-content;
   display: block;
   margin-inline: auto;

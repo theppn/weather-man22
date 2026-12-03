@@ -1,8 +1,8 @@
-@import '../../styles.scss';
+@use '../../styles.scss' as s;
 
 div.loading {
-  font-size: $big-font;
-  margin-top: $big-spacing;
+  font-size: s.$big-font;
+  margin-top: s.$big-spacing;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -10,12 +10,12 @@ div.loading {
 }
 
 div.spinner {
-  margin-right: $big-spacing;
-  width: $big-font;
-  height: $big-font;
-  border: 5px solid $light-grey;       /* Light background track */
-  border-top-color: $light-blue;       /* Colored active segment */
-  border-radius: 50%;              /* Makes the square a circle */
+  margin-right: s.$big-spacing;
+  width: s.$big-font;
+  height: s.$big-font;
+  border: 5px solid s.$light-grey;       /* Light background track */
+  border-top-color: s.$light-blue;       /* Colored active segment */
+  border-radius: 50%;
   animation: spin 1s linear infinite;
 }
 

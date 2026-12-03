@@ -1,4 +1,4 @@
-@import "../../styles.scss";
+@use "../../styles.scss" as s;
 
 article.element-container {
   display: flex;
@@ -6,17 +6,17 @@ article.element-container {
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
-  border-color: $light-grey;
+  border-color: s.$light-grey;
   border-style: solid;
-  border-width: $border-width-thin;
+  border-width: s.$border-width-thin;
   border-collapse: collapse;
   width: 300px;
-  background: linear-gradient($light-blue, $white);
-  border-radius: $border-radius-medium;
+  background: linear-gradient(s.$light-blue, s.$white);
+  border-radius: s.$border-radius-medium;
 }
 
 section.element-time-container {
-  color: $grey;
+  color: s.$grey;
   cursor: pointer;
 }
 
@@ -26,7 +26,7 @@ section.element-icon-container {
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
-  font-size: $very-big-font;
+  font-size: s.$very-big-font;
 }
 
 section.element-icon-container > img {

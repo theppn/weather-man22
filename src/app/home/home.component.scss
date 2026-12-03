@@ -1,49 +1,49 @@
-@import '../../styles.scss';
+@use '../../styles.scss' as s;
 
 main.page-container {
-  @include main-page-container();
+  @include s.main-page-container();
 }
 
 section.form-card {
-  @include section-form-card();
+  @include s.section-form-card();
 }
 
 form.form-container {
-  @include form-container();
+  @include s.form-container();
 }
 
 div.form-input {
-  @include form-input();
+  @include s.form-input();
 }
 
 div.form-buttons-container {
-  @include form-buttons-container();
+  @include s.form-buttons-container();
 }
 
 div.form-error {
-  @include error();
+  @include s.error();
 }
 
 div.form-input > label {
-  @include label();
+  @include s.label();
 }
 
 div.form-input > input[type=text] {
-  @include input-text-style();
+  @include s.input-text-style();
 }
 
 div.form-buttons-container > button {
-  @include button();
+  @include s.button();
 }
 
 div.form-buttons-container > button.submit-button {
-  @include button($bg-color: $light-green, $text-color: $dark-green, $border-color: $green);
+  @include s.button($bg-color: s.$light-green, $text-color: s.$dark-green, $border-color: s.$green);
 }
 
 div.form-buttons-container > button.clear-button {
-  @include button($bg-color: $light-red, $text-color: $dark-red, $border-color: $red);
+  @include s.button($bg-color: s.$light-red, $text-color: s.$dark-red, $border-color: s.$red);
 }
 
 section.result {
-  @include section-results();
+  @include s.section-results();
 }

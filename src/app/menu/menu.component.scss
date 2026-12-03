@@ -1,21 +1,21 @@
-@import '../../styles.scss';
+@use '../../styles.scss' as s;
 
 nav.menu-buttons {
   width: 100%;
-  padding: $medium-spacing;
+  padding: s.$medium-spacing;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  border-color: $light-grey;
+  border-color: s.$light-grey;
   border-style: solid;
-  border-width: $border-width-thin;
-  padding: $medium-spacing;
-  border-radius: $border-radius-medium;
+  border-width: s.$border-width-thin;
+  padding: s.$medium-spacing;
+  border-radius: s.$border-radius-medium;
   width: fit-content;
-  background: linear-gradient($white, $light-grey);
+  background: linear-gradient(s.$white, s.$light-grey);
 }
 
 button {
-  @include button();
+  @include s.button();
 }
