@@ -1,15 +1,15 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {ElementComponent} from './element.component';
 
 describe('ElementComponent', () => {
   let component: ElementComponent;
   let fixture: ComponentFixture<ElementComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [ElementComponent]
     });
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ElementComponent);
