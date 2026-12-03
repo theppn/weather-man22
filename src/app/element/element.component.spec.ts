@@ -49,10 +49,6 @@ describe('ElementComponent', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('should create', () => {
-    expect(fixture.componentInstance).toBeDefined();
-  });
-
   it('displays the time in the language selected in user settings', () => {
     const english = render({ language: 'en' });
     expect(english.querySelector('.element-time-container h2')?.textContent?.trim().replace(/\s+/g, ' ')).toBe('1:05 PM');
