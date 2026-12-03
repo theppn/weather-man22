@@ -22,10 +22,10 @@ export class SettingsComponent {
   protected settings = this.userSettingsService.getSettings();
   protected settingsFormData = signal({ ...this.settings() } as UserSettings);
   protected settingsForm = form(this.settingsFormData, (schemaPath) => {
-    required(schemaPath.language),
-    pattern(schemaPath.language, /^(fr|en)$/),
-    required(schemaPath.units)
-    pattern(schemaPath.units, /^(metric|imperial)$/)
+    required(schemaPath.language);
+    pattern(schemaPath.language, /^(fr|en)$/);
+    required(schemaPath.units);
+    pattern(schemaPath.units, /^(metric|imperial)$/);
   });
   protected error = signal<ErrorReason | null>(null);
   protected readonly ErrorReason = ErrorReason;
@@ -56,11 +56,15 @@ export class SettingsComponent {
 
   onSubmit() {
     this.success.set(false);
+    this.error.set(null);
+    if (this.settingsForm().invalid()) {
+      return;
+    }
     this.submit$.next();
   }
 
   onCancel() {
     this.success.set(false);
-    this.settingsFormData.set({ ...this.settings() });
+    this.settingsForm().reset({ ...this.settings() });
   }
 }

@@ -52,6 +52,8 @@
     "previewDescription": "Aperçu du panneau météo",
     "errors": {
       "invalidInput": "Données d'entrée invalides",
+      "invalidLanguage": "Choisissez l'anglais ou le français.",
+      "invalidUnits": "Choisissez les unités métriques ou impériales.",
       "storageUnavailable": "Le stockage local n'est pas disponible. Les paramètres ne peuvent pas être enregistrés de façon persistante."
     },
     "success": "Paramètres enregistrés avec succès."

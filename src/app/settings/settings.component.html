@@ -54,7 +54,7 @@
         </select>
         @if (this.settingsForm.language().invalid() && (this.settingsForm.language().dirty() || this.settingsForm.language().touched())) {
           <div role="alert" class="form-error">
-            {{ 'common.errors.required' | translate }}
+            {{ settingsForm.language().value() ? ('settings.errors.invalidLanguage' | translate) : ('common.errors.required' | translate) }}
           </div>
         }
       </div>
@@ -65,7 +65,7 @@
         </select>
         @if (this.settingsForm.units().invalid() && (this.settingsForm.units().dirty() || this.settingsForm.units().touched())) {
           <div role="alert" class="form-error">
-            {{ 'common.errors.required' | translate }}
+            {{ settingsForm.units().value() ? ('settings.errors.invalidUnits' | translate) : ('common.errors.required' | translate) }}
           </div>
         }
       </div>

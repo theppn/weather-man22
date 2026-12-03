@@ -52,6 +52,8 @@
     "previewDescription": "Preview of the weather card",
     "errors": {
       "invalidInput": "Invalid input data",
+      "invalidLanguage": "Choose English or French.",
+      "invalidUnits": "Choose metric or imperial units.",
       "storageUnavailable": "Local storage is not available. Settings cannot be saved persistently."
     },
     "success": "Settings saved successfully."
