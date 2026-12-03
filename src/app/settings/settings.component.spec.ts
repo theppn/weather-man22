@@ -65,7 +65,7 @@ describe('SettingsComponent', () => {
           invalidInput: 'Invalid input data',
           invalidLanguage: 'Choose English or French.',
           invalidUnits: 'Choose metric or imperial units.',
-          storageUnavailable: 'Storage unavailable.'
+          storageUnavailable: 'Local storage is not available. Settings cannot be saved persistently.'
         },
         success: 'Settings saved successfully.'
       }
@@ -141,7 +141,7 @@ describe('SettingsComponent', () => {
 
     submit();
 
-    expect(fixture.nativeElement.textContent).toContain('Storage unavailable.');
+    expect(fixture.nativeElement.textContent).toContain('Local storage is not available. Settings cannot be saved persistently.');
   });
 
   it('resets modified settings to their initial values when cancelled', () => {
